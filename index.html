@@ -127,6 +127,7 @@ body.dark #pc input,body.dark #pc textarea,body.dark #pc select{background:#fff;
 #bell{position:relative;border:3px solid #222;border-radius:14px;box-shadow:3px 3px 0 #222;font-size:18px;padding:6px 11px}#bell b{position:absolute;top:-8px;right:-8px;background:#d00;color:#fff;border-radius:99px;font-size:12px;min-width:20px;padding:0 5px}
 #note{position:fixed;inset:0;z-index:85;background:#000a;display:grid;place-items:center;padding:16px}#note>div{background:#fff;color:#1c1c1e;border:3px solid #222;border-radius:18px;padding:18px;width:min(360px,100%);max-height:80dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}#note .n{border-bottom:1px solid #cbd5e1;padding:8px 0}#note button{width:100%;margin-top:12px;padding:11px}
 #get{display:block;width:calc(100% - 32px);max-width:948px;margin:12px auto 0;padding:13px;font-size:18px;background:#087a18;color:#fff;border:3px solid #222;border-radius:16px;box-shadow:3px 3px 0 #222}
+#pc #ann{flex:none;width:100%;border:0;border-bottom:2px solid #b45309;border-radius:0;background:#ffd23f;color:#1c1c1e;font-weight:800;font-size:14px;text-align:left;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -158,6 +159,7 @@ body.dark #pc input,body.dark #pc textarea,body.dark #pc select{background:#fff;
 </div>
 <div id="boot" class="hide"><div class="spin"></div><div id="bt"></div></div>
 <div id="pc" class="hide">
+  <button type="button" id="ann" class="hide"></button>
   <div id="mission"></div>
   <div id="desk"><div id="icons"></div><div id="start" class="hide"></div></div>
   <div id="kb" class="hide"></div>
@@ -179,8 +181,8 @@ let uid=read('tushio_user')||'',S=Object.assign(fresh(),uid?read('tushio_'+uid):
 const device=read('tushio_device')||Math.random().toString(36).slice(2,10);write('tushio_device',device);
 const save=()=>uid?write('tushio_'+uid,S):true;
 async function api(body,tries=3){for(let i=0;;i++){try{
-  const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body),signal:AbortSignal.timeout?.(20000)});
-  const j=await r.json();if(j.retry)throw 0;return j}catch(e){if(i>=tries-1)return null;await new Promise(f=>setTimeout(f,1500*(i+1)+Math.random()*2000))}}}
+  const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body),signal:AbortSignal.timeout?.(35000)});
+  const j=await r.json();if(j.retry)throw 0;return j}catch(e){if(i>=tries-1)return null;await new Promise(f=>setTimeout(f,2000*(i+1)+Math.random()*6000))}}}
 /* पूरी स्थिति एक साथ भेजते हैं, इसलिए दोबारा भेजना सुरक्षित है */
 let timer2,sending=false;
 function gotNews(n){if(!Array.isArray(n))return;const changedList=JSON.stringify(n)!==JSON.stringify(read('tushio_news'));write('tushio_news',n);if(changedList&&$('#news'))showNews();bell();
@@ -188,29 +190,39 @@ function gotNews(n){if(!Array.isArray(n))return;const changedList=JSON.stringify
  if(uid&&fresh_.length){write('tushio_pop_'+uid,n.map(x=>x.id));notice(fresh_,'📢 नई सूचना');navigator.vibrate?.(200)}}
 /* 🔔 सूचना: कौन सी पढ़ी नहीं गई */
 const unread=()=>{const seen=read('tushio_seen_'+uid)||[];return(read('tushio_news')||[]).filter(x=>!seen.includes(x.id))};
-function bell(){const b=$('#bell'),n=uid?unread().length:0;b.classList.toggle('hide',!uid);const c=b.querySelector('b');c.textContent=n;c.classList.toggle('hide',!n)}
+function announce(){const a=$('#ann'),x=uid&&(read('tushio_news')||[])[0];a.classList.toggle('hide',!x);if(x)a.textContent='📢 '+x.title+(x.text?': '+x.text:'')}
+$('#ann').onclick=()=>notice(read('tushio_news')||[],'🔔 सूचनाएँ');
+function bell(){announce();const b=$('#bell'),n=uid?unread().length:0;b.classList.toggle('hide',!uid);const c=b.querySelector('b');c.textContent=n;c.classList.toggle('hide',!n)}
 function notice(list,head){$('#note')?.remove();const o=el('div',{id:'note'});
  o.append(el('div',{},el('h2',{textContent:head,style:'margin:0'}),...(list.length?list.map(x=>el('div',{className:'n'},el('b',{textContent:x.title}),el('div',{textContent:x.text}),el('small',{textContent:x.date}))):[el('p',{textContent:'अभी कोई सूचना नहीं है।'})]),
   btn('ठीक है ✔',()=>{write('tushio_seen_'+uid,[...new Set([...(read('tushio_seen_'+uid)||[]),...list.map(x=>x.id)])].slice(-30));o.remove();bell()},'p')));
  document.body.append(o)}
 $('#bell').onclick=()=>{notice(read('tushio_news')||[],'🔔 सूचनाएँ');sync()};
-addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+addEventListener('visibilitychange',()=>{if(!document.hidden)beat();else if(S.dirty)sync()});
 function showNews(){const box=$('#news'),n=read('tushio_news')||[];box.textContent='';box.className=n.length?'card':'hide';if(!n.length)return;
  box.append(el('h2',{textContent:'📢 सूचना',style:'margin-top:0'}),...n.map(x=>el('div',{style:'margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere'},el('b',{textContent:x.title}),el('div',{textContent:x.text}),el('div',{className:'mut',textContent:x.date}))))}
-const state=()=>({type:'sync',id:uid,device,name:S.name,cls:S.cls,roll:S.roll,done:S.done,prac:Object.keys(S.prac),read:Object.keys(S.read),qa:S.qa,reg:S.reg,code:S.code});
-function changed(){S.dirty=true;save();clearTimeout(timer2);timer2=setTimeout(sync,3000+Math.random()*7000)}
+const state=()=>({type:S.needLogin?'login':'sync',id:uid,device,name:S.name,cls:S.cls,roll:S.roll,done:S.done,prac:Object.keys(S.prac),read:Object.keys(S.read),qa:S.qa,reg:S.reg,code:S.code});
+function changed(){S.dirty=true;save();clearTimeout(timer2);timer2=setTimeout(sync,15000+Math.random()*20000)}
 async function sync(){if(!SHEET_URL||!uid||sending)return;sending=true;const me=uid,snap=()=>JSON.stringify([S.done,S.prac,S.read,S.qa]),sent=snap();
  const j=await api(state(),2);sending=false;
+ if(uid===me){S.cloud=j?(j.ok?'ok':j.msg||'Server ने मना किया'):'Internet या server नहीं मिला';if(j&&j.ok&&S.needLogin){delete S.needLogin;S.cleared=j.cleared||S.cleared}save();cloudUI()}
  if(j&&j.gone&&uid===me)toast(j.msg);
  /* server के कहने पर भी student को अपने आप logout नहीं करते */
  if(j&&j.ok){gotNews(j.news);if(uid===me&&!S.reg){S.reg=j.reg;save()}}
  if(j&&j.ok&&uid===me&&sent===snap()){S.dirty=false;save()}}
-setInterval(sync,60000+Math.random()*15000);addEventListener('online',sync);
+/* हर 1.5–2.5 मिनट: कुछ नया हो तो पूरा भेजो, वरना सिर्फ़ सूचना पूछो (server पर कम load) */
+let oldServer=false,newsAt=0;
+function getNews(){if(!SHEET_URL||!uid||Date.now()-newsAt<30000)return;newsAt=Date.now();api({type:'news',id:uid,device},1).then(j=>{if(j&&j.ok)gotNews(j.news);else if(j)oldServer=true})}
+function beat(){if(!uid||document.hidden)return;if(S.dirty||S.cloud!=='ok'||oldServer)sync();else getNews()}
+function cloudUI(){const c=$('#cloud');if(!c)return;c.textContent='';const ok=S.cloud==='ok';c.className=ok?'mut':'card';
+ if(!SHEET_URL||!S.cloud)return c.className='hide';
+ c.append(el('div',{textContent:ok?'☁️ Teacher की sheet में दर्ज है ✔':'⚠️ Sheet में अभी दर्ज नहीं हुआ: '+S.cloud}),...(ok?[]:[btn('🔁 दोबारा भेजो',()=>{toast('भेज रहे हैं…');sync()})]))}
+setInterval(beat,90000+Math.random()*60000);addEventListener('online',sync);
 async function login(name,cls,roll,code=''){roll=String(+roll||roll);const id=(cls+'-'+roll).toUpperCase().replace(/\s+/g,'');let j=null;
  if(SHEET_URL){j=await api({type:'login',id,device,name,cls,roll,code});
   if(j&&!j.ok){toast(j.msg||'Login नहीं हुआ');return false}
-  if(!j)toast('Internet या server नहीं मिला। इसी फ़ोन पर काम होगा।')}
- uid=id;S=Object.assign(fresh(),read('tushio_'+uid),{cls,roll,code});S.name=(j&&j.name)||name;
+  if(!j)toast('अभी sheet में दर्ज नहीं हुआ। App खुली रखो, अपने आप दोबारा भेजेंगे।')}
+ uid=id;S=Object.assign(fresh(),read('tushio_'+uid),{cls,roll,code});S.name=(j&&j.name)||name;S.cloud=j?'ok':'Internet या server नहीं मिला';if(j)delete S.needLogin;else if(SHEET_URL)S.needLogin=true;
  if(j&&j.cleared&&j.cleared!==S.cleared){Object.assign(S,{done:{},prac:{},read:{},qa:{n:0,r:0},reg:'',cleared:j.cleared})}
  if(j){for(const k in j.done||{})S.done[k]=Math.max(S.done[k]||0,j.done[k]);(j.prac||[]).forEach(k=>S.prac[k]=1);(j.read||[]).forEach(k=>S.read[k]=1);if(j.qa&&j.qa.n>S.qa.n)S.qa=j.qa;S.reg=j.reg||''}
  write('tushio_user',uid);if(j)gotNews(j.news);changed();return true}
@@ -335,7 +347,7 @@ function home(){const m=main();bell();if(!S.name||!uid)return loginView(m);
   el('div',{className:'stats'},...[['📖',M.filter(c=>S.read[c.id]).length,'पढ़े'],['✅',done,'Quiz पास'],['🛠️',pd,'Practical'],['❓',S.qa.n,'सवाल']].map((x,i)=>el('div',{style:'background:'+tint[i]},el('b',{textContent:x[1]}),x[0]+' '+x[2]))),
   el('div',{className:'quick'},...[['🖥️ Computer',openPc],['📝 Quiz',quizList],['⌨️ Typing',()=>{openPc();if(on)typing()}]].map((x,i)=>{const b=btn(x[0],x[1]);b.style.background=tint[i+3];return b})));
  if(nx>=0)m.append(el('button',{type:'button',className:'opt',onclick:()=>lesson(nx)},el('b',{textContent:'👉 आगे करो: '+M[nx].i+' '+M[nx].t})));
- m.append(el('div',{id:'news'}));showNews();sync();
+ m.append(el('div',{id:'cloud'}),el('div',{id:'news'}));cloudUI();showNews();if(S.dirty||S.cloud!=='ok')sync();else getNews();
  const list=el('div'),chips=el('div',{className:'chips'},...[['all','सब'],['todo','बाकी'],['done','पूरे ✔']].map(([k,l])=>btn(l,()=>{show=k;home()},show==k?'p':'')));
  let g='',box;M.forEach((c,n)=>{if(show!='all'&&(show=='done')!=!!S.done[c.id])return;
   if(c.group!==g){g=c.group;box=el('div',{className:'cards'});list.append(el('h2',{textContent:g}),box)}
@@ -344,13 +356,16 @@ function home(){const m=main();bell();if(!S.name||!uid)return loginView(m);
  if(!list.children.length)list.append(el('p',{className:'mut',textContent:'यहाँ अभी कोई chapter नहीं है।'}));
  m.append(chips,list)}
 function loginView(m){const f=(id,ph,max,mode='text')=>el('input',{type:'text',id,maxLength:max,placeholder:ph,inputMode:mode,style:'margin-bottom:8px'});
- const n=f('stName','अपना नाम',30),c=f('stCls','Class (जैसे 8A)',6),r=f('stRoll','Roll number',4,'numeric');
+ const n=f('stName','अपना नाम',30),c={value:''},r=f('stRoll','Roll number',4,'numeric');
  const k=f('stCode','Class code (अगर teacher ने दिया हो)',20);
  const list=el('select',{className:'hide',style:'width:100%;padding:10px;margin-bottom:8px'});
+ const pick=(id,opts)=>{const s=el('select',{id,style:'flex:1;padding:10px;border:1px solid var(--line);border-radius:8px'});opts.forEach(([v,t])=>s.append(el('option',{value:v,textContent:t})));return s};
+ const cn=pick('stCls',[['','Class चुनो'],['6','Class 6'],['7','Class 7'],['8','Class 8']]),sec=pick('stSec',[['','Section (अगर हो)'],...[...'ABCDE'].map(x=>[x,'Section '+x])]),cls=el('div',{className:'row',style:'margin-bottom:8px;flex-wrap:nowrap'},cn,sec);
+ cn.onchange=sec.onchange=()=>{c.value=cn.value?cn.value+sec.value:''};
  const go=btn('Login',async()=>{const v=[n,c,r].map(i=>i.value.trim());if(!v[1]||!v[2]||(!v[0]&&list.classList.contains('hide')))return toast('सारे खाने भरो');go.disabled=true;go.textContent='रुको…';const ok=await login(...v,k.value.trim());if(ok){home();scene(false)}else{go.disabled=false;go.textContent='Login'}},'p');
- m.append(el('div',{className:'card'},el('h1',{textContent:'Student Login 👋'}),el('p',{className:'mut',textContent:'तुम्हारे chapters और practical की जानकारी teacher को दिखेगी।'}),el('p'),list,n,c,r,k,go),btn('🔐 Admin / Teacher Login',teacherLogin,'opt'));
+ m.append(el('div',{className:'card'},el('h1',{textContent:'Student Login 👋'}),el('p',{className:'mut',textContent:'तुम्हारे chapters और practical की जानकारी teacher को दिखेगी।'}),el('p'),list,n,cls,r,k,go),btn('🔐 Admin / Teacher Login',teacherLogin,'opt'));
  if(SHEET_URL)api({type:'roster'},2).then(j=>{if(!j||!j.ok||!j.list.length)return;list.append(el('option',{value:'',textContent:'अपनी Class और Roll number चुनो'}),...j.list.map(x=>el('option',{value:x[0]+'|'+x[1],textContent:'Class '+x[0]+' • Roll '+x[1]})));
-  list.onchange=()=>{[c.value,r.value]=list.value?list.value.split('|'):['','']};list.classList.remove('hide');for(const i of [c,r])i.classList.add('hide')})}
+  list.onchange=()=>{[c.value,r.value]=list.value?list.value.split('|'):['','']};list.classList.remove('hide');for(const i of [cls,r])i.classList.add('hide')})}
 function teacherLogin(){const m=main();
  if(!SHEET_URL){m.append(el('div',{className:'card'},el('h2',{textContent:'Admin Dashboard अभी जुड़ा नहीं है'}),el('p',{textContent:'सारे फ़ोन का data देखने के लिए पहले Google Sheet का link app में जोड़ना होगा।'}),el('p'),btn('← वापस',home,'p')));return}
  const u=el('input',{type:'text',placeholder:'Email या ID',autocapitalize:'off',style:'margin-bottom:8px'}),p=el('input',{type:'password',placeholder:'Password',style:'width:100%;padding:10px;margin-bottom:8px'});
