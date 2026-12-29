@@ -2,9 +2,13 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#ffd23f">
 <title>Tushio Studio — फ़ोन में कंप्यूटर</title>
 <meta name="claude:search" content="Tushio Studio is a cartoon style Hindi and English learning app where children practise computer skills on a phone. It has lessons, quizzes, a switch-on activity and a pretend desktop with notepad, paint, calculator, files, typing practice and a touchpad.">
 <style>
@@ -106,6 +110,23 @@ canvas{filter:drop-shadow(0 0 2px #0006)}
 @media(max-height:500px){#mission{display:none}#pc .kr button{padding:3px 0;font-size:12px}#pc #task button{padding:3px 8px}#task{padding:3px}.tb{padding:0 4px 0 8px}.wb{padding:4px;gap:4px}#surface{height:80px}#pc .wb button{padding:3px 8px}.wb input{padding:2px 6px!important}.wb .page{min-height:44px;padding:6px}.wb .page+.mut{display:none}.wb>.row:not(.fx) button{padding:2px 8px}}
 .dash{border-collapse:collapse;background:#fff;font-size:13px;width:100%}.dash th,.dash td{border:1px solid #94a3b8;padding:6px;white-space:nowrap}.dash th{background:#cdeccd}main .opt{padding:12px}
 #ask{position:absolute;inset:0;z-index:200;background:#000a;display:grid;place-items:center;padding:16px}#ask>div{background:#fff;border-radius:14px;padding:18px;width:min(320px,100%)}#ask h2{margin:0 0 6px}#pc #ask button{display:block;width:100%;margin-top:8px;padding:11px}#pc #ask button.p{background:var(--blue);color:#fff}#pc #ask button.t{background:var(--teal);color:#fff}
+/* नया interface */
+.hero{background:linear-gradient(135deg,#5b5bd6,#0ea5a4);color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.hero h1{margin:0;font-size:24px}.hero>div:first-child{flex:1;min-width:180px}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:none}.ring b{width:72px;height:72px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.stats div{border:3px solid #222;border-radius:14px;text-align:center;padding:8px 2px;color:#1c1c1e;font-size:12px}.stats b{display:block;font-size:19px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.quick button{padding:12px 4px;color:#1c1c1e}
+.chips{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));margin-bottom:14px}.cards button{text-align:left;display:flex;flex-direction:column;gap:4px;padding:12px;color:#1c1c1e}.cards i{font-style:normal;font-size:34px}.cards small{font-weight:400}
+body.dark{--bg:#111827;--card:#1f2937;--ink:#f3f4f6;--mut:#cbd5e1;--line:#475569;background:#111827;color:var(--ink)}body.dark input,body.dark textarea,body.dark select{background:#374151;color:#fff}
+body.dark .ok,body.dark .no{color:#111}
+body.dark #pc,body.dark #scene,body.dark #ask{--card:#fff;--ink:#1c1c1e;--mut:#4a5568;--line:#cbd5e1;color:#1c1c1e}
+body.dark #pc input,body.dark #pc textarea,body.dark #pc select{background:#fff;color:#1c1c1e}
+.slide{border:3px solid #222;border-radius:10px;aspect-ratio:16/9;width:100%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;color:#1c1c1e;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}.slide h2{margin:0 0 8px}
+#show{position:fixed;inset:0;z-index:90;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}#show .slide{max-width:900px;max-height:80dvh;font-size:20px}
+.field{position:relative;flex:1;min-height:200px;background:#dbeafe;border-radius:10px;overflow:hidden}.field button{position:absolute;border:0;background:none;font-size:40px;padding:2px}
+#bell{position:relative;border:3px solid #222;border-radius:14px;box-shadow:3px 3px 0 #222;font-size:18px;padding:6px 11px}#bell b{position:absolute;top:-8px;right:-8px;background:#d00;color:#fff;border-radius:99px;font-size:12px;min-width:20px;padding:0 5px}
+#note{position:fixed;inset:0;z-index:85;background:#000a;display:grid;place-items:center;padding:16px}#note>div{background:#fff;color:#1c1c1e;border:3px solid #222;border-radius:18px;padding:18px;width:min(360px,100%);max-height:80dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}#note .n{border-bottom:1px solid #cbd5e1;padding:8px 0}#note button{width:100%;margin-top:12px;padding:11px}
+#get{display:block;width:calc(100% - 32px);max-width:948px;margin:12px auto 0;padding:13px;font-size:18px;background:#087a18;color:#fff;border:3px solid #222;border-radius:16px;box-shadow:3px 3px 0 #222}
 </style>
 </head>
 <body>
@@ -113,8 +134,10 @@ canvas{filter:drop-shadow(0 0 2px #0006)}
 <header>
   <div class="logo"><i id="mark"><svg width="34" height="34" viewBox="0 0 40 40"><rect x="4" y="5" width="32" height="24" rx="6" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="14" cy="15" r="3"/><circle cx="26" cy="15" r="3"/><path d="M13 21q7 6 14 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M20 29v5M12 36h16" stroke="#222" stroke-width="3" stroke-linecap="round"/></svg></i>Tushio Studio</div>
 
+  <button type="button" id="bell" class="hide" aria-label="सूचना">🔔<b class="hide"></b></button>
   <nav><button id="nHome">🏠 Home</button><button id="nPc">🖥️ कंप्यूटर</button><button id="nQuiz">📝 Quiz</button></nav>
 </header>
+<button type="button" id="get" class="hide">📲 App Download करो</button>
 <main id="main"></main>
 <footer>Tushio Studio • Phone, tablet और computer के लिए<br><b>Made by Tushar</b></footer>
 
@@ -160,14 +183,25 @@ async function api(body,tries=3){for(let i=0;;i++){try{
   const j=await r.json();if(j.retry)throw 0;return j}catch(e){if(i>=tries-1)return null;await new Promise(f=>setTimeout(f,1500*(i+1)+Math.random()*2000))}}}
 /* पूरी स्थिति एक साथ भेजते हैं, इसलिए दोबारा भेजना सुरक्षित है */
 let timer2,sending=false;
-function gotNews(n){if(!Array.isArray(n)||JSON.stringify(n)===JSON.stringify(read('tushio_news')))return;write('tushio_news',n);
- if($('#news')){showNews()}if(n.length)toast('📢 नई सूचना आई है')}
+function gotNews(n){if(!Array.isArray(n))return;const changedList=JSON.stringify(n)!==JSON.stringify(read('tushio_news'));write('tushio_news',n);if(changedList&&$('#news'))showNews();bell();
+ const popped=read('tushio_pop_'+uid)||[],fresh_=unread().filter(x=>!popped.includes(x.id));
+ if(uid&&fresh_.length){write('tushio_pop_'+uid,n.map(x=>x.id));notice(fresh_,'📢 नई सूचना');navigator.vibrate?.(200)}}
+/* 🔔 सूचना: कौन सी पढ़ी नहीं गई */
+const unread=()=>{const seen=read('tushio_seen_'+uid)||[];return(read('tushio_news')||[]).filter(x=>!seen.includes(x.id))};
+function bell(){const b=$('#bell'),n=uid?unread().length:0;b.classList.toggle('hide',!uid);const c=b.querySelector('b');c.textContent=n;c.classList.toggle('hide',!n)}
+function notice(list,head){$('#note')?.remove();const o=el('div',{id:'note'});
+ o.append(el('div',{},el('h2',{textContent:head,style:'margin:0'}),...(list.length?list.map(x=>el('div',{className:'n'},el('b',{textContent:x.title}),el('div',{textContent:x.text}),el('small',{textContent:x.date}))):[el('p',{textContent:'अभी कोई सूचना नहीं है।'})]),
+  btn('ठीक है ✔',()=>{write('tushio_seen_'+uid,[...new Set([...(read('tushio_seen_'+uid)||[]),...list.map(x=>x.id)])].slice(-30));o.remove();bell()},'p')));
+ document.body.append(o)}
+$('#bell').onclick=()=>{notice(read('tushio_news')||[],'🔔 सूचनाएँ');sync()};
+addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 function showNews(){const box=$('#news'),n=read('tushio_news')||[];box.textContent='';box.className=n.length?'card':'hide';if(!n.length)return;
  box.append(el('h2',{textContent:'📢 सूचना',style:'margin-top:0'}),...n.map(x=>el('div',{style:'margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere'},el('b',{textContent:x.title}),el('div',{textContent:x.text}),el('div',{className:'mut',textContent:x.date}))))}
 const state=()=>({type:'sync',id:uid,device,name:S.name,cls:S.cls,roll:S.roll,done:S.done,prac:Object.keys(S.prac),read:Object.keys(S.read),qa:S.qa,reg:S.reg,code:S.code});
 function changed(){S.dirty=true;save();clearTimeout(timer2);timer2=setTimeout(sync,3000+Math.random()*7000)}
 async function sync(){if(!SHEET_URL||!uid||sending)return;sending=true;const me=uid,snap=()=>JSON.stringify([S.done,S.prac,S.read,S.qa]),sent=snap();
  const j=await api(state(),2);sending=false;
+ if(j&&j.gone&&uid===me)toast(j.msg);
  /* server के कहने पर भी student को अपने आप logout नहीं करते */
  if(j&&j.ok){gotNews(j.news);if(uid===me&&!S.reg){S.reg=j.reg;save()}}
  if(j&&j.ok&&uid===me&&sent===snap()){S.dirty=false;save()}}
@@ -177,9 +211,10 @@ async function login(name,cls,roll,code=''){roll=String(+roll||roll);const id=(c
   if(j&&!j.ok){toast(j.msg||'Login नहीं हुआ');return false}
   if(!j)toast('Internet या server नहीं मिला। इसी फ़ोन पर काम होगा।')}
  uid=id;S=Object.assign(fresh(),read('tushio_'+uid),{cls,roll,code});S.name=(j&&j.name)||name;
+ if(j&&j.cleared&&j.cleared!==S.cleared){Object.assign(S,{done:{},prac:{},read:{},qa:{n:0,r:0},reg:'',cleared:j.cleared})}
  if(j){for(const k in j.done||{})S.done[k]=Math.max(S.done[k]||0,j.done[k]);(j.prac||[]).forEach(k=>S.prac[k]=1);(j.read||[]).forEach(k=>S.read[k]=1);if(j.qa&&j.qa.n>S.qa.n)S.qa=j.qa;S.reg=j.reg||''}
  write('tushio_user',uid);if(j)gotNews(j.news);changed();return true}
-function logout(){if(SHEET_URL&&uid)api({...state(),type:'logout'},2);Object.keys(wins).forEach(closeWin);on=false;uid='';S=fresh();write('tushio_user','');home()}
+function logout(){$('#note')?.remove();$('#bell').classList.add('hide');if(SHEET_URL&&uid)api({...state(),type:'logout'},2);Object.keys(wins).forEach(closeWin);on=false;uid='';S=fresh();write('tushio_user','');home()}
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hide'),2600)};
 /* हर सवाल: 'सवाल|सही जवाब|गलत|गलत' */
 const C=(id,group,i,t,points,prac,qs)=>({id,group,i,t,points,prac,qs:qs.map(x=>x.split('|'))});
@@ -187,87 +222,91 @@ const M=[
 C('parts','Computer Basics','🖥️','Computer की पहचान',
 ['Computer input लेता है, process करता है और output देता है।','Input devices: keyboard, mouse, scanner, microphone।','Output devices: monitor, printer, speaker।','CPU computer का दिमाग है।','RAM थोड़े समय की memory है; बंद होने पर खाली हो जाती है।','1 KB = 1024 Byte, 1 MB = 1024 KB, 1 GB = 1024 MB।','Hard disk या SSD में files लंबे समय तक रहती हैं।'],
 [['folder','This PC खोलो और कोई folder देखो']],
-['Computer का दिमाग किसे कहते हैं?|CPU|Monitor|Mouse','इनमें से input device कौन सा है?|Keyboard|Monitor|Speaker','इनमें से output device कौन सा है?|Printer|Mouse|Scanner','बंद होने पर कौन सी memory खाली हो जाती है?|RAM|Hard disk|Pen drive','Files लंबे समय तक कहाँ रहती हैं?|Hard disk / SSD|RAM|Monitor','आवाज़ computer में किससे डालते हैं?|Microphone|Speaker|Printer','आवाज़ किससे सुनाई देती है?|Speaker|Scanner|Keyboard','कागज़ की photo computer में किससे लाते हैं?|Scanner|Printer|Monitor']),
+['Computer का दिमाग किसे कहते हैं?|CPU|Monitor|Mouse','इनमें से input device कौन सा है?|Keyboard|Monitor|Speaker','इनमें से output device कौन सा है?|Printer|Mouse|Scanner','बंद होने पर कौन सी memory खाली हो जाती है?|RAM|Hard disk|Pen drive','Files लंबे समय तक कहाँ रहती हैं?|Hard disk / SSD|RAM|Monitor','आवाज़ computer में किससे डालते हैं?|Microphone|Speaker|Printer','आवाज़ किससे सुनाई देती है?|Speaker|Scanner|Keyboard','कागज़ की photo computer में किससे लाते हैं?|Scanner|Printer|Monitor','Computer के पूरे काम का सही क्रम?|Input → Process → Output|Output → Input → Process|Process → Output → Input','इनमें storage device कौन सा है?|Pen drive|Speaker|Mouse','Screen को और क्या कहते हैं?|Monitor|CPU|UPS']),
 C('hw','Computer Basics','🧩','Hardware और Software',
 ['जिसे हाथ से छू सकें वह hardware है।','Programs को software कहते हैं।','System software computer चलाता है, जैसे Windows।','Application software से हम अपना काम करते हैं, जैसे Word और Paint।','Software के बिना hardware काम नहीं कर पाता।'],
 [['open','Desktop से कोई application खोलो']],
-['इनमें hardware कौन सा है?|Mouse|Windows|MS Word','इनमें software कौन सा है?|MS Paint|Keyboard|Monitor','Windows किस तरह का software है?|System software|Hardware|Game','MS Word क्या है?|Application software|Hardware|Operating system','जिसे छू सकते हैं उसे क्या कहते हैं?|Hardware|Software|Data','इनमें operating system कौन सा है?|Linux|Excel|Chrome','Computer को चलाने वाला मुख्य software?|Operating System|Calculator|Notepad']),
+['इनमें hardware कौन सा है?|Mouse|Windows|MS Word','इनमें software कौन सा है?|MS Paint|Keyboard|Monitor','Windows किस तरह का software है?|System software|Hardware|Game','MS Word क्या है?|Application software|Hardware|Operating system','जिसे छू सकते हैं उसे क्या कहते हैं?|Hardware|Software|Data','इनमें operating system कौन सा है?|Linux|Excel|Chrome','Computer को चलाने वाला मुख्य software?|Operating System|Calculator|Notepad','CPU किसमें आता है?|Hardware|Software|Website','Mobile का Android क्या है?|Operating system|Hardware|Browser','Game किस तरह का software है?|Application software|System software|Hardware']),
 C('start','Start और Shut down','🔌','Computer चालू करना (Start)',
 ['पहले दीवार का switch और UPS चालू करो।','फिर CPU का power बटन दबाओ।','फिर monitor का बटन दबाओ।','चालू होने की प्रक्रिया को booting कहते हैं।','Login screen आने तक इंतज़ार करो।','गीले हाथ से switch कभी मत छुओ।'],
 [['boot','Shut down करके, शुरू से पूरा process करके computer चालू करो']],
-['सबसे पहले क्या चालू करते हैं?|बिजली का switch|Paint|Mouse','Computer चालू होने की प्रक्रिया?|Booting|Printing|Saving','CPU चालू करने के लिए क्या दबाते हैं?|Power button|Space bar|Caps Lock','गीले हाथ से switch छूना?|कभी नहीं|ठीक है|कभी-कभी','UPS किस काम आता है?|बिजली जाने पर कुछ देर power देता है|छपाई करता है|आवाज़ बढ़ाता है','Screen दिखाने वाला device?|Monitor|CPU|UPS','Booting के समय क्या करें?|इंतज़ार करें|तार निकालें|सारे बटन दबाएँ']),
+['सबसे पहले क्या चालू करते हैं?|बिजली का switch|Paint|Mouse','Computer चालू होने की प्रक्रिया?|Booting|Printing|Saving','CPU चालू करने के लिए क्या दबाते हैं?|Power button|Space bar|Caps Lock','गीले हाथ से switch छूना?|कभी नहीं|ठीक है|कभी-कभी','UPS किस काम आता है?|बिजली जाने पर कुछ देर power देता है|छपाई करता है|आवाज़ बढ़ाता है','Screen दिखाने वाला device?|Monitor|CPU|UPS','Booting के समय क्या करें?|इंतज़ार करें|तार निकालें|सारे बटन दबाएँ','Login का मतलब?|अपनी पहचान देकर अंदर जाना|Computer बंद करना|File मिटाना','Power button आम तौर पर कहाँ होता है?|CPU पर|Mouse पर|Speaker की तार पर','Screen काली रहे तो पहले क्या देखें?|Power और switch|Wallpaper|File का नाम']),
 C('stop','Start और Shut down','⏻','Shut down करना',
 ['पहले अपना काम Save करो।','खुले programs बंद करो।','Start → Shut down दबाओ।','Screen बंद होने के बाद monitor और switch बंद करो।','Restart से computer बंद होकर फिर चालू होता है।','Sleep में computer आराम करता है और काम खुला रहता है।','सीधे तार खींचने से files खराब हो सकती हैं।'],
 [['shutdown','Start menu से computer को Shut down करो']],
-['Shut down से पहले क्या करें?|काम Save करें|तार खींचें|Monitor तोड़ें','Shut down कहाँ मिलता है?|Start menu में|Paint में|Recycle Bin में','बंद होकर फिर चालू होने को क्या कहते हैं?|Restart|Save|Delete','सीधे बिजली बंद करने से क्या हो सकता है?|Files खराब हो सकती हैं|Computer तेज़ होगा|कुछ नहीं','आख़िर में क्या बंद करते हैं?|बिजली का switch|Word|Mouse','कम बिजली वाली अस्थायी आराम की स्थिति?|Sleep|Print|Copy','सही क्रम क्या है?|Save → Close → Shut down|Shut down → Save → Close|Switch off → Save → Close','Shut down का option सबसे पहले कहाँ से खोलते हैं?|Start button|Recycle Bin|Calculator','Restart कब काम आता है?|जब computer अटक जाए या update हो|जब file print करनी हो|जब चित्र बनाना हो','Shut down होते समय क्या करें?|पूरा बंद होने तक इंतज़ार करें|तुरंत switch बंद करें|सारी keys दबाएँ','बिना Save किए बंद करने पर क्या हो सकता है?|काम खो सकता है|काम print हो जाएगा|File बड़ी हो जाएगी','Lunch के लिए थोड़ी देर जाना हो तो?|Sleep या Lock करें|तार निकाल दें|सारी files delete करें']),
+['Shut down से पहले क्या करें?|काम Save करें|तार खींचें|Monitor तोड़ें','Shut down कहाँ मिलता है?|Start menu में|Paint में|Recycle Bin में','बंद होकर फिर चालू होने को क्या कहते हैं?|Restart|Save|Delete','सीधे बिजली बंद करने से क्या हो सकता है?|Files खराब हो सकती हैं|Computer तेज़ होगा|कुछ नहीं','आख़िर में क्या बंद करते हैं?|बिजली का switch|Word|Mouse','कम बिजली वाली अस्थायी आराम की स्थिति?|Sleep|Print|Copy','सही क्रम क्या है?|Save → Close → Shut down|Shut down → Save → Close|Switch off → Save → Close','Shut down का option सबसे पहले कहाँ से खोलते हैं?|Start button|Recycle Bin|Calculator','Restart कब काम आता है?|जब computer अटक जाए या update हो|जब file print करनी हो|जब चित्र बनाना हो','Shut down होते समय क्या करें?|पूरा बंद होने तक इंतज़ार करें|तुरंत switch बंद करें|सारी keys दबाएँ','बिना Save किए बंद करने पर क्या हो सकता है?|काम खो सकता है|काम print हो जाएगा|File बड़ी हो जाएगी','Lunch के लिए थोड़ी देर जाना हो तो?|Sleep या Lock करें|तार निकाल दें|सारी files delete करें','Laptop का ढक्कन बंद करने से पहले अच्छी आदत?|काम Save करना|Keys निकालना|Wallpaper बदलना','Update के बाद अक्सर क्या करना पड़ता है?|Restart|Print|Scan']),
 C('win','Windows','🪟','Desktop और Start menu',
 ['चालू होने पर दिखने वाली पहली screen desktop है।','छोटे चित्र icons कहलाते हैं।','नीचे की पट्टी taskbar है।','Start button से सारे programs खुलते हैं।','— से minimize, ▢ से maximize और ✕ से close होता है।','Wallpaper desktop के पीछे का चित्र है।'],
 [['startmenu','Start button दबाकर menu खोलो'],['wallpaper','Desktop का wallpaper बदलो']],
-['नीचे की पट्टी को क्या कहते हैं?|Taskbar|Title bar|Toolbar','Desktop के छोटे चित्र?|Icons|Cells|Keys','Window बंद करने का button?|✕|—|▢','Window को छुपाकर taskbar में रखना?|Minimize|Close|Delete','Programs की सूची कहाँ मिलती है?|Start menu|Recycle Bin|Notepad','Desktop के पीछे का चित्र?|Wallpaper|Icon|Cursor','▢ button क्या करता है?|Window बड़ी या छोटी|File delete|Print']),
+['नीचे की पट्टी को क्या कहते हैं?|Taskbar|Title bar|Toolbar','Desktop के छोटे चित्र?|Icons|Cells|Keys','Window बंद करने का button?|✕|—|▢','Window को छुपाकर taskbar में रखना?|Minimize|Close|Delete','Programs की सूची कहाँ मिलती है?|Start menu|Recycle Bin|Notepad','Desktop के पीछे का चित्र?|Wallpaper|Icon|Cursor','▢ button क्या करता है?|Window बड़ी या छोटी|File delete|Print','Windows किस company का है?|Microsoft|Google|Apple','बंद की गई window दोबारा कैसे खोलें?|Program को फिर खोलें|Monitor बंद करें|Delete दबाएँ','Taskbar में आम तौर पर क्या दिखता है?|समय और खुले programs|सिर्फ़ चित्र|छपे हुए पन्ने']),
 C('mouse','Mouse और Keyboard','🖱️','Mouse और Touchpad',
 ['Pointer को cursor भी कहते हैं।','Left click से चीज़ चुनते हैं।','Double click से icon खुलता है।','Right click से और options दिखते हैं।','Drag and drop से चीज़ खिसकाते हैं।','Scroll wheel से page ऊपर-नीचे होता है।'],
 [['mouse','Touchpad चालू करो और double tap से कोई icon खोलो'],['rclick','Desktop पर right click करके menu खोलो']],
-['चीज़ चुनने के लिए?|Left click|Right click|Shut down','Icon खोलने के लिए?|Double click|Scroll|Drag','और options देखने के लिए?|Right click|Left click|Double click','पकड़कर खिसकाना क्या कहलाता है?|Drag and drop|Booting|Formatting','Page ऊपर-नीचे करने के लिए?|Scroll|Print|Save','Laptop में mouse की जगह क्या होता है?|Touchpad|Scanner|Speaker','Mouse किस तरह का device है?|Input|Output|Storage']),
+['चीज़ चुनने के लिए?|Left click|Right click|Shut down','Icon खोलने के लिए?|Double click|Scroll|Drag','और options देखने के लिए?|Right click|Left click|Double click','पकड़कर खिसकाना क्या कहलाता है?|Drag and drop|Booting|Formatting','Page ऊपर-नीचे करने के लिए?|Scroll|Print|Save','Laptop में mouse की जगह क्या होता है?|Touchpad|Scanner|Speaker','Mouse किस तरह का device है?|Input|Output|Storage','आम mouse में कौन से दो मुख्य button होते हैं?|Left और Right|Up और Down|Start और Stop','Screen पर mouse के साथ चलने वाला निशान?|Pointer|Icon|Folder','Text चुनने के लिए mouse से क्या करें?|Drag करें|Shut down करें|Scroll करें']),
 C('kb','Mouse और Keyboard','⌨️','Keyboard की keys',
 ['Space दो शब्दों के बीच जगह देता है।','Enter से नई लाइन बनती है।','Backspace पीछे का और Delete आगे का अक्षर मिटाता है।','Shift से एक बड़ा अक्षर, Caps Lock से सब बड़े अक्षर।','F1 से F12 function keys हैं।','Arrow keys cursor खिसकाती हैं।'],
 [['typing','Typing app में 10 अक्षर सही दबाओ']],
-['पीछे का अक्षर कौन सी key मिटाती है?|Backspace|Enter|Shift','नई लाइन के लिए?|Enter|Space|Tab','सब बड़े अक्षर लिखने के लिए?|Caps Lock|Ctrl|Esc','सबसे लंबी key?|Space bar|Enter|Shift','F1 से F12 को क्या कहते हैं?|Function keys|Number keys|Arrow keys','आगे का अक्षर कौन सी key मिटाती है?|Delete|Backspace|Home','Cursor किससे खिसकाते हैं?|Arrow keys|Caps Lock|F5','Keyboard किस तरह का device है?|Input|Output|Memory']),
+['पीछे का अक्षर कौन सी key मिटाती है?|Backspace|Enter|Shift','नई लाइन के लिए?|Enter|Space|Tab','सब बड़े अक्षर लिखने के लिए?|Caps Lock|Ctrl|Esc','सबसे लंबी key?|Space bar|Enter|Shift','F1 से F12 को क्या कहते हैं?|Function keys|Number keys|Arrow keys','आगे का अक्षर कौन सी key मिटाती है?|Delete|Backspace|Home','Cursor किससे खिसकाते हैं?|Arrow keys|Caps Lock|F5','Keyboard किस तरह का device है?|Input|Output|Memory','Keyboard पर F और J के उभार किस काम के?|उंगलियाँ सही जगह रखने के|Computer बंद करने के|आवाज़ के','Esc key का आम काम?|रद्द करना या बाहर निकलना|Print करना|Save करना','Numbers वाली अलग keys का हिस्सा?|Numeric keypad|Function keys|Arrow keys']),
 C('short','Mouse और Keyboard','⚡','Keyboard Shortcuts',
 ['Ctrl + C: copy','Ctrl + V: paste','Ctrl + X: cut','Ctrl + Z: undo','Ctrl + S: save','Ctrl + A: सब चुनना','Alt + F4: window बंद करना','इस app में पहले Ctrl दबाओ, फिर अक्षर।'],
 [['paste','Notepad में लिखो, फिर Ctrl+A, Ctrl+C, → और Ctrl+V करो']],
-['Copy का shortcut?|Ctrl + C|Ctrl + V|Ctrl + X','Paste का shortcut?|Ctrl + V|Ctrl + P|Ctrl + C','Cut का shortcut?|Ctrl + X|Ctrl + Z|Ctrl + T','Undo का shortcut?|Ctrl + Z|Ctrl + Y|Ctrl + U','Save का shortcut?|Ctrl + S|Ctrl + D|Ctrl + F','सब कुछ चुनने के लिए?|Ctrl + A|Ctrl + E|Ctrl + L','Window बंद करने के लिए?|Alt + F4|Ctrl + B|Shift + F4','Bold का shortcut?|Ctrl + B|Ctrl + I|Ctrl + O']),
+['Copy का shortcut?|Ctrl + C|Ctrl + V|Ctrl + X','Paste का shortcut?|Ctrl + V|Ctrl + P|Ctrl + C','Cut का shortcut?|Ctrl + X|Ctrl + Z|Ctrl + T','Undo का shortcut?|Ctrl + Z|Ctrl + Y|Ctrl + U','Save का shortcut?|Ctrl + S|Ctrl + D|Ctrl + F','सब कुछ चुनने के लिए?|Ctrl + A|Ctrl + E|Ctrl + L','Window बंद करने के लिए?|Alt + F4|Ctrl + B|Shift + F4','Bold का shortcut?|Ctrl + B|Ctrl + I|Ctrl + O','Print का shortcut?|Ctrl + P|Ctrl + R|Ctrl + Q','Redo का shortcut?|Ctrl + Y|Ctrl + Z|Ctrl + W','ढूँढने (Find) का shortcut?|Ctrl + F|Ctrl + G|Ctrl + J']),
 C('files','Files','📁','Files और Folders',
 ['File में काम रहता है; folder में files रखते हैं।','हर file का एक नाम होता है।','Extension से file का प्रकार पता चलता है, जैसे .txt, .docx, .xlsx, .png','Delete की हुई file Recycle Bin में जाती है।','Recycle Bin से file वापस ला सकते हैं।'],
 [['save','कोई file Save करो'],['restore','My Files से file हटाओ और Recycle Bin से वापस लाओ']],
-['कई files किसमें रखते हैं?|Folder|Icon|Cursor','हटाई हुई file कहाँ जाती है?|Recycle Bin|Start menu|Taskbar','Word file का आम extension?|.docx|.png|.mp3','Excel file का आम extension?|.xlsx|.txt|.jpg','चित्र वाली file?|.png|.xlsx|.txt','Notepad file का extension?|.txt|.pptx|.exe','File का प्रकार किससे पता चलता है?|Extension|Wallpaper|Cursor']),
+['कई files किसमें रखते हैं?|Folder|Icon|Cursor','हटाई हुई file कहाँ जाती है?|Recycle Bin|Start menu|Taskbar','Word file का आम extension?|.docx|.png|.mp3','Excel file का आम extension?|.xlsx|.txt|.jpg','चित्र वाली file?|.png|.xlsx|.txt','Notepad file का extension?|.txt|.pptx|.exe','File का प्रकार किससे पता चलता है?|Extension|Wallpaper|Cursor','File का नाम बदलने को क्या कहते हैं?|Rename|Restart|Refresh','Windows में नाम बदलने की key?|F2|F9|F12','File की दूसरी प्रति बनाना?|Copy|Cut|Delete']),
 C('paint','Files','🎨','Notepad और Paint',
 ['Notepad में सादा text लिखते हैं।','Paint में चित्र बनाते हैं।','Brush से drawing, Eraser से मिटाना।','Fill (bucket) से बंद आकार में रंग भरते हैं।','Undo से पिछली गलती हटती है।'],
 [['txt','Notepad में कम से कम 20 अक्षर लिखकर Save करो'],['paintsave','Paint में चित्र बनाकर Save करो']],
-['सादा text किसमें लिखते हैं?|Notepad|Paint|Calculator','चित्र किसमें बनाते हैं?|Paint|Notepad|Excel','आकार में रंग भरने वाला tool?|Fill|Eraser|Line','मिटाने के लिए?|Eraser|Brush|Box','पिछला काम वापस लेने के लिए?|Undo|Print|Zoom','Notepad में क्या नहीं कर सकते?|रंगीन formatting|Text लिखना|Save करना','गोल आकार के लिए?|Circle tool|Line tool|Box tool']),
+['सादा text किसमें लिखते हैं?|Notepad|Paint|Calculator','चित्र किसमें बनाते हैं?|Paint|Notepad|Excel','आकार में रंग भरने वाला tool?|Fill|Eraser|Line','मिटाने के लिए?|Eraser|Brush|Box','पिछला काम वापस लेने के लिए?|Undo|Print|Zoom','Notepad में क्या नहीं कर सकते?|रंगीन formatting|Text लिखना|Save करना','गोल आकार के लिए?|Circle tool|Line tool|Box tool','सीधी रेखा के लिए?|Line tool|Fill|Eraser','चौकोर आकार के लिए?|Box tool|Circle tool|Brush','चित्र बचाने के लिए?|Save|Undo|Clear']),
 C('office','MS Office','🧰','Microsoft के software कौन से हैं',
 ['MS Word: चिट्ठी, निबंध, resume बनाने के लिए।','MS Excel: tables, hisaab और charts के लिए।','MS PowerPoint: presentation की slides के लिए।','Outlook: email के लिए।','OneNote: notes रखने के लिए।','Teams: online class और meeting के लिए।','Edge: internet चलाने वाला browser।','इस app में Word और Excel के practice versions हैं।'],
 [['word','Word खोलो'],['excel','Excel खोलो']],
-['चिट्ठी लिखने के लिए?|Word|Excel|Paint','Marks का hisaab रखने के लिए?|Excel|Word|Notepad','Slides बनाने के लिए?|PowerPoint|Excel|Outlook','Email के लिए?|Outlook|Paint|Excel','Online meeting के लिए?|Teams|Notepad|Word','Microsoft का browser?|Edge|Excel|OneNote','Chart बनाने के लिए सबसे अच्छा?|Excel|Outlook|Teams','Word, Excel, PowerPoint को मिलाकर क्या कहते हैं?|Microsoft Office|Operating system|Hardware']),
+['चिट्ठी लिखने के लिए?|Word|Excel|Paint','Marks का hisaab रखने के लिए?|Excel|Word|Notepad','Slides बनाने के लिए?|PowerPoint|Excel|Outlook','Email के लिए?|Outlook|Paint|Excel','Online meeting के लिए?|Teams|Notepad|Word','Microsoft का browser?|Edge|Excel|OneNote','Chart बनाने के लिए सबसे अच्छा?|Excel|Outlook|Teams','Word, Excel, PowerPoint को मिलाकर क्या कहते हैं?|Microsoft Office|Operating system|Hardware','PowerPoint का एक पन्ना क्या कहलाता है?|Slide|Cell|Sheet','Resume बनाने के लिए सबसे सही?|Word|Paint|Teams','Notes रखने वाला Microsoft app?|OneNote|Excel|Edge']),
+C('ppt','MS Office','📙','PowerPoint: Slides बनाना',
+['PowerPoint से presentation बनाते हैं।','एक पन्ने को slide कहते हैं।','हर slide में एक शीर्षक और थोड़े शब्द रखो।','New Slide से नई slide जुड़ती है।','Slide Show से सबको पूरी screen पर दिखाते हैं।'],
+[['p_three','Slides में 3 शीर्षक वाली slides बनाकर Save करो'],['p_show','3 slides का Slide Show चलाओ']],
+['PowerPoint किस काम आता है?|Presentation बनाने|Hisaab करने|Virus हटाने','Presentation के एक पन्ने को क्या कहते हैं?|Slide|Cell|Page break','पूरी screen पर दिखाने को क्या कहते हैं?|Slide Show|Print|Sort','Slide Show शुरू करने की key?|F5|F1|F2','Slide Show से बाहर आने की key?|Esc|Tab|Shift','अच्छी slide कैसी होती है?|कम और साफ़ शब्द|पूरा पन्ना भरा|बहुत छोटे अक्षर','नई slide जोड़ने का shortcut?|Ctrl + M|Ctrl + Q|Ctrl + J','PowerPoint file का आम extension?|.pptx|.xlsx|.mp3','Slide पर सबसे ऊपर आम तौर पर क्या होता है?|शीर्षक|Password|Recycle Bin','PowerPoint किस company का है?|Microsoft|Google|Apple']),
 C('w1','MS Word','📘','Word 1: शुरुआत',
 ['Word एक word processor है।','लिखने वाली जगह document कहलाती है।','Blinking line को cursor कहते हैं।','New से नया document, Save से सुरक्षित।','Enter से नया paragraph बनता है।','नीचे words की गिनती दिखती है।'],
 [['w_text','Word में अपने school पर कम से कम 40 अक्षर लिखकर Save करो']],
-['Word किस काम का है?|Document लिखने का|Video बनाने का|Hisaab का','नया paragraph किससे?|Enter|Shift|Tab','Blinking line को क्या कहते हैं?|Cursor|Icon|Cell','नया document किससे?|New|Undo|Close','Document सुरक्षित करने के लिए?|Save|Bold|Center','Word को क्या कहते हैं?|Word processor|Spreadsheet|Browser','गलत लिखा हुआ मिटाने के लिए?|Backspace|Caps Lock|F1']),
+['Word किस काम का है?|Document लिखने का|Video बनाने का|Hisaab का','नया paragraph किससे?|Enter|Shift|Tab','Blinking line को क्या कहते हैं?|Cursor|Icon|Cell','नया document किससे?|New|Undo|Close','Document सुरक्षित करने के लिए?|Save|Bold|Center','Word को क्या कहते हैं?|Word processor|Spreadsheet|Browser','गलत लिखा हुआ मिटाने के लिए?|Backspace|Caps Lock|F1','Word file में पन्ने को क्या कहते हैं?|Page|Cell|Slide','दो शब्दों के बीच जगह के लिए?|Space bar|Enter|Ctrl','गलती से मिटा text वापस लाने के लिए?|Undo|Save|New']),
 C('w2','MS Word','🅱️','Word 2: Formatting',
 ['B से bold, I से italic, U से underline।','A+ और A− से अक्षर का size बदलता है।','रंग वाले buttons से text का रंग बदलता है।','पहले text चुनो, फिर formatting दबाओ।','Heading को bold और बड़ा रखो।'],
 [['w_bold','Word में एक bold heading लिखकर Save करो']],
-['अक्षर मोटे करने के लिए?|Bold|Italic|Underline','तिरछे अक्षर?|Italic|Bold|Center','अक्षरों के नीचे रेखा?|Underline|Italic|List','Formatting से पहले क्या करें?|Text चुनें|File हटाएँ|Restart करें','Ctrl + I क्या करता है?|Italic|Insert|Print','Ctrl + U क्या करता है?|Underline|Undo|Upload','Size बड़ा करने वाला button?|A+|A−|U']),
+['अक्षर मोटे करने के लिए?|Bold|Italic|Underline','तिरछे अक्षर?|Italic|Bold|Center','अक्षरों के नीचे रेखा?|Underline|Italic|List','Formatting से पहले क्या करें?|Text चुनें|File हटाएँ|Restart करें','Ctrl + I क्या करता है?|Italic|Insert|Print','Ctrl + U क्या करता है?|Underline|Undo|Upload','Size बड़ा करने वाला button?|A+|A−|U','Text का रंग बदलने से पहले?|Text चुनें|Computer restart करें|File बंद करें','Bold text कैसा दिखता है?|मोटा|तिरछा|गायब','अक्षरों का आकार क्या कहलाता है?|Font size|Folder|Margin']),
 C('w3','MS Word','📄','Word 3: Alignment और List',
 ['Left, Center, Right से text की जगह तय होती है।','Title को अक्सर center में रखते हैं।','• List से bullet list बनती है।','1. List से number वाली list बनती है।','Application में तारीख, विषय, मुख्य बात और नाम लिखते हैं।'],
 [['w_center','Word में title को center करके Save करो'],['w_list','Word में अपने 3 पसंदीदा विषयों की list बनाकर Save करो']],
-['Title बीच में लाने के लिए?|Center|Left|Right','Bullet वाली सूची?|• List|Bold|Undo','Number वाली सूची?|1. List|• List|Center','आम तौर पर पढ़ने वाला text किधर से शुरू होता है?|Left|Right|Center','Application में ज़रूरी चीज़?|विषय|Wallpaper|Game','तारीख दाईं तरफ़ करने के लिए?|Right align|Left align|Italic']),
+['Title बीच में लाने के लिए?|Center|Left|Right','Bullet वाली सूची?|• List|Bold|Undo','Number वाली सूची?|1. List|• List|Center','आम तौर पर पढ़ने वाला text किधर से शुरू होता है?|Left|Right|Center','Application में ज़रूरी चीज़?|विषय|Wallpaper|Game','तारीख दाईं तरफ़ करने के लिए?|Right align|Left align|Italic','पन्ने के किनारे की खाली जगह?|Margin|Cell|Icon','क्रम वाले steps लिखने के लिए?|Numbered list|Bold|Center','Letter में सबसे आख़िर में क्या आता है?|भेजने वाले का नाम|विषय|तारीख की heading']),
 C('x1','MS Excel','📗','Excel 1: Rows, Columns, Cells',
 ['Excel एक spreadsheet program है।','खड़ी पंक्तियाँ columns हैं: A, B, C।','आड़ी पंक्तियाँ rows हैं: 1, 2, 3।','Row और column के मिलने की जगह cell है।','Column B और row 3 का cell B3 कहलाता है।','पूरी file को workbook कहते हैं।'],
 [['x_data','Excel में कम से कम 3 विषयों के marks लिखकर Save करो']],
-['Column को किससे पहचानते हैं?|अक्षर A, B, C|अंक 1, 2, 3|रंग','Row को किससे पहचानते हैं?|अंक|अक्षर|चित्र','Row और column के मिलने की जगह?|Cell|Icon|Slide','Column C, row 5 का नाम?|C5|5C|CC','Excel file को क्या कहते हैं?|Workbook|Document|Presentation','आड़ी पंक्ति कहलाती है?|Row|Column|Cell','खड़ी पंक्ति कहलाती है?|Column|Row|Sheet','Excel किस तरह का program है?|Spreadsheet|Word processor|Browser']),
+['Column को किससे पहचानते हैं?|अक्षर A, B, C|अंक 1, 2, 3|रंग','Row को किससे पहचानते हैं?|अंक|अक्षर|चित्र','Row और column के मिलने की जगह?|Cell|Icon|Slide','Column C, row 5 का नाम?|C5|5C|CC','Excel file को क्या कहते हैं?|Workbook|Document|Presentation','आड़ी पंक्ति कहलाती है?|Row|Column|Cell','खड़ी पंक्ति कहलाती है?|Column|Row|Sheet','Excel किस तरह का program है?|Spreadsheet|Word processor|Browser','जिस cell पर काम हो रहा है उसे कहते हैं?|Active cell|Dead cell|Title cell','Sheet का पहला cell?|A1|1A|B2','Cells के समूह को क्या कहते हैं?|Range|Slide|Folder']),
 C('x2','MS Excel','➗','Excel 2: Formula',
 ['हर formula = से शुरू होता है।','जोड़: =A1+A2','घटाव: =A1-A2','गुणा: =A1*A2','भाग: =A1/A2','Cell का number बदलने पर जवाब अपने आप बदलता है।'],
 [['x_formula','Excel में +, -, * या / वाला formula लगाकर Save करो']],
-['Formula किससे शुरू होता है?|=|#|?','गुणा का निशान?|*|x|.','भाग का निशान?|/|%|:','A1=10, A2=5 हो तो =A1-A2?|5|15|50','A1=4, A2=3 हो तो =A1*A2?|12|7|1','A1=20, A2=4 हो तो =A1/A2?|5|16|80','A1=6, A2=9 हो तो =A1+A2?|15|54|3','Cell का number बदलने पर formula?|अपने आप नया जवाब|मिट जाता है|वही रहता है']),
+['Formula किससे शुरू होता है?|=|#|?','गुणा का निशान?|*|x|.','भाग का निशान?|/|%|:','A1=10, A2=5 हो तो =A1-A2?|5|15|50','A1=4, A2=3 हो तो =A1*A2?|12|7|1','A1=20, A2=4 हो तो =A1/A2?|5|16|80','A1=6, A2=9 हो तो =A1+A2?|15|54|3','Cell का number बदलने पर formula?|अपने आप नया जवाब|मिट जाता है|वही रहता है','=8+2*3 का जवाब?|14|30|13','=(8+2)*3 का जवाब?|30|14|26','Formula कहाँ लिखते हैं?|Cell या formula bar में|Recycle Bin में|Taskbar में']),
 C('x3','MS Excel','📊','Excel 3: Functions और Chart',
 ['SUM जोड़ निकालता है: =SUM(A1:A5)','AVERAGE औसत निकालता है।','MAX सबसे बड़ा और MIN सबसे छोटा number देता है।','COUNT गिनता है कि कितने cells में number है।','A1:A5 का मतलब A1 से A5 तक।','Chart से data आसानी से समझ आता है।'],
 [['x_sum','Excel में SUM या AVERAGE लगाकर Save करो'],['x_chart','Numbers लिखकर Chart बनाओ']],
-['जोड़ने वाला function?|SUM|MIN|COUNT','औसत वाला function?|AVERAGE|SUM|MAX','सबसे बड़ा number?|MAX|MIN|SUM','सबसे छोटा number?|MIN|MAX|AVERAGE','A1:A4 का मतलब?|A1 से A4 तक|सिर्फ़ A1 और A4|A1 भाग A4','2, 4, 6 का AVERAGE?|4|12|6','3, 9, 1 का MAX?|9|1|13','Data को चित्र में दिखाने के लिए?|Chart|Bold|Sort']),
+['जोड़ने वाला function?|SUM|MIN|COUNT','औसत वाला function?|AVERAGE|SUM|MAX','सबसे बड़ा number?|MAX|MIN|SUM','सबसे छोटा number?|MIN|MAX|AVERAGE','A1:A4 का मतलब?|A1 से A4 तक|सिर्फ़ A1 और A4|A1 भाग A4','2, 4, 6 का AVERAGE?|4|12|6','3, 9, 1 का MAX?|9|1|13','Data को चित्र में दिखाने के लिए?|Chart|Bold|Sort','10, 20, 30 का SUM?|60|20|30','5, 8, 2 का MIN?|2|5|8','COUNT क्या बताता है?|Numbers वाले cells की गिनती|सबका जोड़|सबसे बड़ा number']),
 C('xfile','MS Excel','📑','Excel 4: Excel File की जानकारी',
 ['Excel की पूरी file को workbook कहते हैं।','Workbook के अंदर एक या ज़्यादा worksheets होती हैं।','नीचे के tabs से एक sheet से दूसरी पर जाते हैं।','आम Excel file का extension .xlsx है।','CSV file में सिर्फ़ सादा data रहता है, रंग और chart नहीं।','File का नाम ऐसा रखो जिससे काम समझ आए, जैसे Marks।','Ctrl + S से काम बार-बार Save करते रहो।','इस app की sheet practice के लिए है और इसमें एक ही worksheet होती है।'],
 [['x_file','Excel में कुछ लिखो, file का नाम Marks रखो और Save करो']],
-['पूरी Excel file को क्या कहते हैं?|Workbook|Worksheet|Cell','Workbook के अंदर क्या होती हैं?|Worksheets|Folders|Slides','आम Excel file का extension?|.xlsx|.docx|.mp4','सिर्फ़ सादा table data वाली file?|.csv|.png|.exe','एक sheet से दूसरी पर कैसे जाते हैं?|Sheet tabs से|Recycle Bin से|Paint से','CSV file में क्या नहीं बचता?|रंग और chart|Numbers|Text','Marks वाली file का अच्छा नाम?|Class8-Marks|asdf|new new new','काम बार-बार Save करने का shortcut?|Ctrl + S|Ctrl + X|Alt + F4']),
+['पूरी Excel file को क्या कहते हैं?|Workbook|Worksheet|Cell','Workbook के अंदर क्या होती हैं?|Worksheets|Folders|Slides','आम Excel file का extension?|.xlsx|.docx|.mp4','सिर्फ़ सादा table data वाली file?|.csv|.png|.exe','एक sheet से दूसरी पर कैसे जाते हैं?|Sheet tabs से|Recycle Bin से|Paint से','CSV file में क्या नहीं बचता?|रंग और chart|Numbers|Text','Marks वाली file का अच्छा नाम?|Class8-Marks|asdf|new new new','काम बार-बार Save करने का shortcut?|Ctrl + S|Ctrl + X|Alt + F4','File दोबारा खोलने को क्या कहते हैं?|Open|New|Delete','नई खाली workbook के लिए?|New|Save|Chart','File को दूसरे नाम से रखने का option?|Save As|Undo|Zoom']),
 C('net','Internet','🌐','Internet और Browser',
 ['Internet computers का विश्वभर का जाल है।','Browser से websites खोलते हैं।','Search engine से जानकारी ढूँढते हैं।','Website के पते को URL कहते हैं।','Email से संदेश और files भेजते हैं।'],
 [['search','Browser में कोई page search करके खोलो']],
-['Websites किससे खोलते हैं?|Browser|Paint|Notepad','Website के पते को क्या कहते हैं?|URL|CPU|RAM','इनमें search engine कौन सा है?|Google|Excel|Paint','इनमें browser कौन सा है?|Chrome|Word|Windows','Internet से संदेश भेजना?|Email|Booting|Printing','Wi-Fi क्या देता है?|बिना तार का connection|बिजली|छपाई','Internet से file अपने device में लाना?|Download|Upload|Delete']),
+['Websites किससे खोलते हैं?|Browser|Paint|Notepad','Website के पते को क्या कहते हैं?|URL|CPU|RAM','इनमें search engine कौन सा है?|Google|Excel|Paint','इनमें browser कौन सा है?|Chrome|Word|Windows','Internet से संदेश भेजना?|Email|Booting|Printing','Wi-Fi क्या देता है?|बिना तार का connection|बिजली|छपाई','Internet से file अपने device में लाना?|Download|Upload|Delete','WWW का पूरा नाम?|World Wide Web|World Word Window|Wide Web Window','Email पते में कौन सा निशान होता है?|@|#|&','Internet से file भेजकर ऊपर चढ़ाना?|Upload|Download|Refresh']),
 C('safe','Internet','🛡️','Internet Safety',
 ['Password और OTP किसी को मत बताओ।','अनजान link पर click मत करो।','इनाम वाले message अक्सर धोखा होते हैं।','अपनी निजी जानकारी अनजान लोगों को मत दो।','कोई परेशान करे तो बड़े को बताओ।','Share करने से पहले खबर जाँचो।'],
 [['prize','Browser में नकली इनाम वाला page पढ़कर धोखा पहचानो']],
-['OTP किसे बताएँ?|किसी को नहीं|दोस्त को|Caller को','अनजान link आए तो?|Click न करें|तुरंत click करें|सबको भेजें','“आपने phone जीता” message?|अक्सर धोखा|हमेशा सच|सरकारी काम','अच्छा password कौन सा?|लंबा, अक्षर और अंक वाला|123456|अपना नाम','कोई online परेशान करे तो?|बड़े को बताएँ|छुपाएँ|अपना पता दें','खबर share करने से पहले?|जाँचें|जल्दी भेजें|बढ़ाकर लिखें','निजी जानकारी क्या है?|घर का पता|आसमान का रंग|हफ़्ते के दिन']),
+['OTP किसे बताएँ?|किसी को नहीं|दोस्त को|Caller को','अनजान link आए तो?|Click न करें|तुरंत click करें|सबको भेजें','“आपने phone जीता” message?|अक्सर धोखा|हमेशा सच|सरकारी काम','अच्छा password कौन सा?|लंबा, अक्षर और अंक वाला|123456|अपना नाम','कोई online परेशान करे तो?|बड़े को बताएँ|छुपाएँ|अपना पता दें','खबर share करने से पहले?|जाँचें|जल्दी भेजें|बढ़ाकर लिखें','निजी जानकारी क्या है?|घर का पता|आसमान का रंग|हफ़्ते के दिन','Public computer पर काम के बाद?|Logout करें|Password save करें|खुला छोड़ दें','अनजान pen drive लगाने से क्या हो सकता है?|Virus आ सकता है|Computer साफ़ होगा|Internet तेज़ होगा','Antivirus का काम?|Virus से बचाव|चित्र बनाना|Table बनाना']),
 C('ai','Internet','🤖','AI और Slopaganda',
 ['AI ऐसे programs हैं जो कुछ काम सीखकर करते हैं।','AI गलत जवाब भी दे सकता है।','AI से नकली photo, आवाज़ और video बन सकते हैं।','Slopaganda: पक्षपाती संदेश वाला थोक में बना AI content।','स्रोत देखो और दूसरी जगह से जाँचो।','Homework में AI से समझो, नकल मत करो।'],
 [['aipage','Browser में AI वाला page पढ़ो']],
-['क्या AI हमेशा सही होता है?|नहीं|हाँ|सिर्फ़ रात में','नकली पर असली जैसा video?|Deepfake|Desktop|Database','Slopaganda क्या है?|थोक में बना पक्षपाती AI content|एक game|Printer का नाम','AI की बात पर क्या करें?|जाँचें|आँख बंद करके मानें|तुरंत फैलाएँ','Homework में सही तरीका?|AI से समझें, खुद लिखें|पूरा copy करें|किसी और का भेजें','किसी की आवाज़ की नकल AI से?|हो सकती है|कभी नहीं|सिर्फ़ TV पर','खबर जाँचने का अच्छा तरीका?|भरोसेमंद स्रोत देखें|Likes गिनें|रंग देखें'])
+['क्या AI हमेशा सही होता है?|नहीं|हाँ|सिर्फ़ रात में','नकली पर असली जैसा video?|Deepfake|Desktop|Database','Slopaganda क्या है?|थोक में बना पक्षपाती AI content|एक game|Printer का नाम','AI की बात पर क्या करें?|जाँचें|आँख बंद करके मानें|तुरंत फैलाएँ','Homework में सही तरीका?|AI से समझें, खुद लिखें|पूरा copy करें|किसी और का भेजें','किसी की आवाज़ की नकल AI से?|हो सकती है|कभी नहीं|सिर्फ़ TV पर','खबर जाँचने का अच्छा तरीका?|भरोसेमंद स्रोत देखें|Likes गिनें|रंग देखें','AI का पूरा नाम?|Artificial Intelligence|Automatic Internet|Active Icon','AI को निजी जानकारी देनी चाहिए?|नहीं|हाँ, सब कुछ|Password भी','बहुत भड़काने वाला message मिले तो?|रुककर जाँचें|तुरंत forward करें|बिना पढ़े भेजें'])
 ];
 const PRAC=M.flatMap(c=>c.prac);
 /* अपने आप बनने वाले सवाल: [कितने, i से सवाल बनाने वाला function] */
@@ -285,27 +324,38 @@ const GEN={
 };
 const TOTAL=M.reduce((n,c)=>n+c.qs.length+(GEN[c.id]||[]).reduce((m,g)=>m+g[0],0),0);
 const main=()=>{const m=$('#main');m.textContent='';scrollTo(0,0);return m};
-function home(){const m=main();if(!S.name||!uid)return loginView(m);
+let show='all';
+const stars=v=>v>=90?3:v>=70?2:v?1:0;
+const dark=on=>{document.body.classList.toggle('dark',on);write('tushio_dark',on)};dark(!!read('tushio_dark'));
+function home(){const m=main();bell();if(!S.name||!uid)return loginView(m);
  const done=M.filter(c=>S.done[c.id]).length,pd=PRAC.filter(p=>S.prac[p[0]]).length,pct=Math.round((done+pd)/(M.length+PRAC.length)*100);
- m.append(el('div',{className:'row',style:'margin-bottom:10px'},el('span',{className:'mut',textContent:S.name+' • Class '+S.cls+' • Roll '+S.roll,style:'margin-right:auto'}),btn('Logout',logout)),
-  el('div',{className:'card'},el('h1',{textContent:'नमस्ते, '+S.name+'! 👋'}),el('p',{textContent:'Chapter पढ़ो → Practical करो → Quiz दो'}),el('p',{className:'mut',textContent:'पढ़े: '+M.filter(c=>S.read[c.id]).length+'/'+M.length+' • Quiz पास: '+done+'/'+M.length+' • Practical: '+pd+'/'+PRAC.length+' • हल किए सवाल: '+S.qa.n}),el('div',{className:'bar'},el('b',{style:'width:'+pct+'%'})),el('p'),btn('🖥️ Computer खोलो',openPc,'p')));
+ const st=M.reduce((n,c)=>n+stars(S.done[c.id]),0),nx=M.findIndex(c=>!S.done[c.id]),tint=['#ffe08a','#b8e6ff','#c9f2c0','#ffc9de','#ddd0ff','#ffd2b0'];
+ m.append(el('div',{className:'row',style:'margin-bottom:10px'},el('span',{className:'mut',textContent:'Class '+S.cls+' • Roll '+S.roll,style:'margin-right:auto'}),btn(document.body.classList.contains('dark')?'☀️':'🌙',()=>{dark(!document.body.classList.contains('dark'));home()}),btn('Logout',logout)),
+  el('div',{className:'card hero'},el('div',{},el('h1',{textContent:'नमस्ते, '+S.name+'! 👋'}),el('p',{textContent:'🏅 Level '+(1+Math.floor(st/10))+' • ⭐ '+st+'/'+M.length*3})),el('div',{className:'ring',style:'background:conic-gradient(#ffd23f '+pct+'%,#ffffff55 0)'},el('b',{textContent:pct+'%'}))),
+  el('div',{className:'stats'},...[['📖',M.filter(c=>S.read[c.id]).length,'पढ़े'],['✅',done,'Quiz पास'],['🛠️',pd,'Practical'],['❓',S.qa.n,'सवाल']].map((x,i)=>el('div',{style:'background:'+tint[i]},el('b',{textContent:x[1]}),x[0]+' '+x[2]))),
+  el('div',{className:'quick'},...[['🖥️ Computer',openPc],['📝 Quiz',quizList],['⌨️ Typing',()=>{openPc();if(on)typing()}]].map((x,i)=>{const b=btn(x[0],x[1]);b.style.background=tint[i+3];return b})));
+ if(nx>=0)m.append(el('button',{type:'button',className:'opt',onclick:()=>lesson(nx)},el('b',{textContent:'👉 आगे करो: '+M[nx].i+' '+M[nx].t})));
  m.append(el('div',{id:'news'}));showNews();sync();
- let g='';M.forEach((c,n)=>{if(c.group!==g){g=c.group;m.append(el('h2',{textContent:g}))}
-  const k=c.prac.filter(p=>S.prac[p[0]]).length;
-  m.append(el('button',{type:'button',className:'opt',onclick:()=>lesson(n)},el('b',{textContent:c.i+' '+(n+1)+'. '+c.t}),el('div',{className:'mut',textContent:(S.read[c.id]?'📖 पढ़ा • ':'')+(S.done[c.id]?'✔ Quiz '+S.done[c.id]+'%':'Quiz बाकी')+' • Practical '+k+'/'+c.prac.length})))})}
+ const list=el('div'),chips=el('div',{className:'chips'},...[['all','सब'],['todo','बाकी'],['done','पूरे ✔']].map(([k,l])=>btn(l,()=>{show=k;home()},show==k?'p':'')));
+ let g='',box;M.forEach((c,n)=>{if(show!='all'&&(show=='done')!=!!S.done[c.id])return;
+  if(c.group!==g){g=c.group;box=el('div',{className:'cards'});list.append(el('h2',{textContent:g}),box)}
+  const k=c.prac.filter(p=>S.prac[p[0]]).length,s=stars(S.done[c.id]);
+  box.append(el('button',{type:'button',style:'background:'+tint[n%6],onclick:()=>lesson(n)},el('i',{textContent:c.i}),el('b',{textContent:(n+1)+'. '+c.t}),el('span',{textContent:'⭐'.repeat(s)+'☆'.repeat(3-s)}),el('small',{textContent:(S.read[c.id]?'📖 पढ़ा • ':'')+'Practical '+k+'/'+c.prac.length})))});
+ if(!list.children.length)list.append(el('p',{className:'mut',textContent:'यहाँ अभी कोई chapter नहीं है।'}));
+ m.append(chips,list)}
 function loginView(m){const f=(id,ph,max,mode='text')=>el('input',{type:'text',id,maxLength:max,placeholder:ph,inputMode:mode,style:'margin-bottom:8px'});
  const n=f('stName','अपना नाम',30),c=f('stCls','Class (जैसे 8A)',6),r=f('stRoll','Roll number',4,'numeric');
  const k=f('stCode','Class code (अगर teacher ने दिया हो)',20);
  const list=el('select',{className:'hide',style:'width:100%;padding:10px;margin-bottom:8px'});
  const go=btn('Login',async()=>{const v=[n,c,r].map(i=>i.value.trim());if(!v[1]||!v[2]||(!v[0]&&list.classList.contains('hide')))return toast('सारे खाने भरो');go.disabled=true;go.textContent='रुको…';const ok=await login(...v,k.value.trim());if(ok){home();scene(false)}else{go.disabled=false;go.textContent='Login'}},'p');
- m.append(el('div',{className:'card'},el('h1',{textContent:'Student Login 👋'}),el('p',{className:'mut',textContent:'तुम्हारे chapters और practical की जानकारी teacher को दिखेगी।'}),el('p'),list,n,c,r,k,go),btn('🔐 Admin Login',teacherLogin,'opt'));
+ m.append(el('div',{className:'card'},el('h1',{textContent:'Student Login 👋'}),el('p',{className:'mut',textContent:'तुम्हारे chapters और practical की जानकारी teacher को दिखेगी।'}),el('p'),list,n,c,r,k,go),btn('🔐 Admin / Teacher Login',teacherLogin,'opt'));
  if(SHEET_URL)api({type:'roster'},2).then(j=>{if(!j||!j.ok||!j.list.length)return;list.append(el('option',{value:'',textContent:'अपनी Class और Roll number चुनो'}),...j.list.map(x=>el('option',{value:x[0]+'|'+x[1],textContent:'Class '+x[0]+' • Roll '+x[1]})));
   list.onchange=()=>{[c.value,r.value]=list.value?list.value.split('|'):['','']};list.classList.remove('hide');for(const i of [c,r])i.classList.add('hide')})}
 function teacherLogin(){const m=main();
  if(!SHEET_URL){m.append(el('div',{className:'card'},el('h2',{textContent:'Admin Dashboard अभी जुड़ा नहीं है'}),el('p',{textContent:'सारे फ़ोन का data देखने के लिए पहले Google Sheet का link app में जोड़ना होगा।'}),el('p'),btn('← वापस',home,'p')));return}
  const u=el('input',{type:'text',placeholder:'Email या ID',autocapitalize:'off',style:'margin-bottom:8px'}),p=el('input',{type:'password',placeholder:'Password',style:'width:100%;padding:10px;margin-bottom:8px'});
  const go=btn('Login',async()=>{go.disabled=true;const j=await api({type:'teacher',user:u.value.trim(),pass:p.value},2);go.disabled=false;if(!j||!j.ok)return toast(j?.msg||'Server नहीं मिला');dashboard(j,{user:u.value.trim(),pass:p.value})},'p');
- m.append(el('div',{className:'card'},el('h2',{textContent:'🔐 Admin Login'}),u,p,go,' ',btn('← वापस',home)))}
+ m.append(el('div',{className:'card'},el('h2',{textContent:'🔐 Admin / Teacher Login'}),u,p,go,' ',btn('← वापस',home)))}
 function dashboard(data,auth){const{rows,news,role,logins}=data,m=main();
  const cells=r=>{const s=Object.values(r.done||{});return[r.cls,r.roll,(r.online?'🟢 ':'')+r.name,(r.read||[]).length+'/'+M.length,s.length+'/'+M.length,s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length)+'%':'-',(r.prac||[]).length+'/'+PRAC.length,(r.qa?.r||0)+'/'+(r.qa?.n||0),r.first,r.last,r.count,r.seen]};
  const HEAD=['Class','Roll','नाम','पढ़े','Quiz पास','औसत','Practical','सही/हल सवाल','पहला login','आख़िरी login','Login कितनी बार','आख़िरी काम'];
@@ -318,13 +368,14 @@ function dashboard(data,auth){const{rows,news,role,logins}=data,m=main();
  const reload=async extra=>{const j=await api({...auth,...extra},1);if(!j||!j.ok){toast(j?.msg||'Server नहीं मिला। दोबारा Login करके देखें कि काम हुआ या नहीं।');return false}dashboard(j,auth);return true};
  const nt=el('input',{type:'text',placeholder:'शीर्षक (जैसे: आज का homework)',maxLength:60,style:'margin-bottom:8px'}),nx=el('textarea',{placeholder:'बच्चों के लिए संदेश लिखें',maxLength:500,rows:3,style:'width:100%;padding:10px;margin-bottom:8px'});
  const send=btn('📤 सबको भेजो',async()=>{if(!nt.value.trim())return toast('शीर्षक लिखें');send.disabled=true;if(await reload({type:'post',title:nt.value.trim(),text:nx.value.trim()}))toast('सूचना भेज दी गई');else send.disabled=false},'t');
- const board=el('div',{className:'card'},el('h2',{textContent:'📢 सूचना / Update भेजें',style:'margin-top:0'}),nt,nx,send,...(news||[]).map(x=>el('div',{className:'row',style:'margin-top:10px'},el('span',{textContent:x.title+' • '+x.date,style:'flex:1'}),...(role==='admin'?[btn('हटाओ',()=>reload({type:'unpost',nid:x.id}))]:[]))));
+ const board=el('div',{className:'card'},el('h2',{textContent:'📢 सूचना / Update भेजें',style:'margin-top:0'}),nt,nx,send,...(news||[]).map(x=>el('div',{className:'row',style:'margin-top:10px'},el('span',{textContent:x.title+' • '+x.date,style:'flex:1'}),btn('WhatsApp पर भेजो',()=>open('https://wa.me/?text='+encodeURIComponent('📢 '+x.title+'\n'+x.text),'_blank','noopener')),...(role==='admin'?[btn('हटाओ',()=>reload({type:'unpost',nid:x.id}))]:[]))));
+ const wipe=role==='admin'?btn('🧹 सारी entries साफ़ करो',()=>{if(!confirmOnce('wipeall'))return toast('सब students का record मिट जाएगा। पक्का हो तो फिर दबाओ।');reload({type:'clearall'}).then(ok=>ok&&toast('सब साफ़ हो गया'))}):'';
  const refresh=btn('🔄 नया data',()=>reload({type:'teacher'}));
  const copy=btn('📋 Sheet copy करो',()=>{const text=[HEAD,...shown().map(cells)].map(r=>r.map(v=>String(v).replace(/^[=+\-@]/,"'$&")).join('\t')).join('\n');navigator.clipboard.writeText(text).then(()=>toast('Copy हो गया। Excel में paste करो।'),()=>toast('Copy नहीं हो पाया'))});
  const full=()=>[[...HEAD,...M.map(c=>c.t+' %'),'पूरे practical'],...shown().map(r=>[...cells(r),...M.map(c=>r.done?.[c.id]||''),PRAC.filter(p=>(r.prac||[]).includes(p[0])).map(p=>p[1]).join('; ')])];
  const down=btn('⬇️ Excel file (पूरी detail)',()=>{const csv=full().map(r=>r.map(v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=el('a',{href:URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})),download:'Tushio-Studio-students.csv'});document.body.append(a);a.click();a.remove()},'p');
- m.append(el('div',{className:'row'},el('h2',{textContent:(role==='admin'?'👑 Admin':'👩‍🏫 Teacher')+' • '+rows.length+' Students',style:'margin-right:auto'}),btn('Logout',home)),q,el('p'),el('div',{className:'row'},down,copy,refresh),el('p'),box,el('p',{className:'mut',textContent:'पूरी जानकारी के लिए student की row दबाओ।'}),info,el('div',{className:'card'},el('h2',{textContent:'🕘 हाल के login',style:'margin-top:0'}),...(logins||[]).map(x=>el('div',{textContent:x}))),board);draw()}
+ m.append(el('div',{className:'row'},el('h2',{textContent:(role==='admin'?'👑 Admin':'👩‍🏫 Teacher')+' • '+rows.length+' Students',style:'margin-right:auto'}),btn('Logout',home)),q,el('p'),el('div',{className:'row'},down,copy,refresh,wipe),el('p'),box,el('p',{className:'mut',textContent:'पूरी जानकारी के लिए student की row दबाओ।'}),info,el('div',{className:'card'},el('h2',{textContent:'🕘 हाल के login',style:'margin-top:0'}),...(logins||[]).map(x=>el('div',{textContent:x}))),board);draw()}
 function tab(id){['nHome','nQuiz'].forEach(x=>$('#'+x).className=x==id?'on':'');scrollTo(0,0)}
 function lesson(n){const c=M[n];if(!uid)return home();const m=main();
  const ul=el('ul',{style:'padding-left:20px;font-size:17px'},...c.points.map(t=>el('li',{textContent:t,style:'margin:8px 0'})));
@@ -473,7 +524,7 @@ function store(name,ext,data,st){const n=(name.trim()||'मेरी file')+ext;
   if(len&&d.querySelector('b,strong,[style*="bold"]'))did('w_bold');if(d.querySelector('[style*="center"],[align="center"]')&&len)did('w_center');if([...d.querySelectorAll('li')].filter(x=>x.textContent.trim()).length>=3)did('w_list')}
  if(ext=='.xls'){if(/^marks/i.test(n))did('x_file');const v=Object.values(JSON.parse(data).cells);if(v.filter(x=>x!==''&&!isNaN(x)).length>=3)did('x_data');
   if(v.some(x=>/^=.*[A-H]?\d.*[+*\/-].*\d/i.test(x)))did('x_formula');if(v.some(x=>/^=(SUM|AVERAGE)\(/i.test(x)))did('x_sum')}}
-function openFile(n){if(n.endsWith('.doc'))word(n);else if(n.endsWith('.xls'))excel(n);else if(n.endsWith('.png'))paint(n);else notepad(n)}
+function openFile(n){if(n.endsWith('.doc'))word(n);else if(n.endsWith('.xls'))excel(n);else if(n.endsWith('.png'))paint(n);else if(n.endsWith('.ppt'))slides(n);else notepad(n)}
 
 /* Word */
 function word(name){did('word');const w=win('word','📘 Word',b=>{
@@ -496,6 +547,33 @@ function word(name){did('word');const w=win('word','📘 Word',b=>{
  b.append(bar,title,page,count);Object.assign(b,{title_:title,page_:page,open:null})});
  const b=w.body;if(name){b.title_.value=name.slice(0,-4);b.page_.innerHTML=S.files[name];b.open=name;b.page_.oninput()}b.page_.focus()}
 
+/* Slides */
+function slides(name){did('slides');const w=win('ppt','📙 Slides',b=>{
+ const bg=['#ffffff','#ffe08a','#b8e6ff','#c9f2c0','#ffc9de'];let list,i;
+ const title=field(el('input',{type:'text',placeholder:'File का नाम'})),head=field(el('input',{type:'text',placeholder:'Slide का शीर्षक',maxLength:60})),text=field(el('textarea',{placeholder:'Slide में क्या लिखना है?',maxLength:200,rows:3}));
+ text.style.cssText='flex:none;min-height:70px';
+ const view=el('div',{className:'slide'}),no=el('div',{className:'mut'});
+ const paintS=(box,x)=>{box.textContent='';box.style.background=x.c;box.append(el('h2',{textContent:x.t||'शीर्षक'}),el('div',{textContent:x.x}))};
+ const draw=()=>{const x=list[i];head.value=x.t;text.value=x.x;paintS(view,x);no.textContent='Slide '+(i+1)+' / '+list.length};
+ head.oninput=()=>{list[i].t=head.value;paintS(view,list[i])};text.oninput=()=>{list[i].x=text.value;paintS(view,list[i])};
+ const play=()=>{let n=0;const sc=el('div',{className:'slide'}),o=el('div',{id:'show'});const at=()=>paintS(sc,list[n]);
+  o.append(sc,el('div',{className:'row'},btn('◀',()=>{n=Math.max(0,n-1);at()}),btn('▶',()=>{n=Math.min(list.length-1,n+1);at()}),btn('✕ बंद करो',()=>o.remove())));at();kbShow(false);document.body.append(o);if(list.length>=3)did('p_show')};
+ b.load=(data,n)=>{try{list=JSON.parse(data).slides}catch(e){list=null}if(!list?.length)list=[{t:'',x:'',c:bg[0]}];i=0;title.value=n?n.slice(0,-4):'';b.open=n||null;draw()};
+ b.append(el('div',{className:'row'},
+  tool('💾',()=>{const before=S.files;store(title.value,'.ppt',JSON.stringify({slides:list}),b);if(S.files!==before&&list.filter(x=>x.t.trim()).length>=3)did('p_three')},'Save'),
+  tool('➕ नई',()=>{if(list.length>=20)return toast('20 slides काफ़ी हैं');list.splice(++i,0,{t:'',x:'',c:list[i-1].c});draw()}),
+  tool('◀',()=>{if(i){i--;draw()}}),tool('▶',()=>{if(i<list.length-1){i++;draw()}}),
+  tool('🎨',()=>{list[i].c=bg[(bg.indexOf(list[i].c)+1)%bg.length];paintS(view,list[i])},'रंग'),
+  tool('🗑️',()=>{if(list.length==1)return toast('कम से कम एक slide रहेगी');if(!confirmOnce('slide'))return toast('हटाने के लिए फिर दबाओ');list.splice(i,1);i=Math.max(0,i-1);draw()},'हटाओ'),
+  tool('▶️ Show',play)),title,view,no,head,text);b.load()});
+ if(name)w.body.load(S.files[name],name)}
+
+/* Mouse game */
+function game(){win('game','🎈 Balloon Game',b=>{let score=0,left=0,t;const info=el('b'),area=el('div',{className:'field'});
+ const say=()=>info.textContent='⏱️ '+left+'s • Score '+score+' • Best '+(read('tushio_best_'+uid)||0);
+ const put=()=>{area.textContent='';const o=btn(['🎈','⭐','🍎','⚽'][score%4],()=>{score++;say();put()});o.style.left=Math.random()*75+'%';o.style.top=Math.random()*70+'%';area.append(o)};
+ const start=btn('▶️ शुरू करो',()=>{clearInterval(t);score=0;left=30;say();put();t=setInterval(()=>{if(!area.isConnected)return clearInterval(t);if(--left<=0){clearInterval(t);area.textContent='';if(score>(read('tushio_best_'+uid)||0))write('tushio_best_'+uid,score);toast('🎉 Score: '+score)}say()},1000)},'p');
+ say();b.append(info,start,area)})}
 /* Excel */
 const COLS='ABCDEFGH',ROWS=15;
 function evalCell(cells,ref,seen){const v=String(cells[ref]??'');if(v[0]!='=')return v!==''&&!isNaN(v)?+v:v;
@@ -608,7 +686,7 @@ function fullScreen(){if(document.fullscreenElement)return document.exitFullscre
  const no=()=>toast('Full screen यहाँ नहीं हो पाया। फ़ोन को आड़ा (landscape) घुमा लो।');
  if(!document.documentElement.requestFullscreen)return no();
  document.documentElement.requestFullscreen().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(no)}
-const APPS=[['💻','This PC',()=>thisPc()],['🌐','Browser',browser],['⚙️','Settings',settings],['📘','Word',()=>word()],['📗','Excel',()=>excel()],['📝','Notepad',()=>notepad()],['📁','My Files',()=>files()],['🎨','Paint',()=>paint()],['🧮','Calculator',calc],['⌨️','Typing',typing],['🗑️','Recycle Bin',()=>files(true)]];
+const APPS=[['💻','This PC',()=>thisPc()],['🌐','Browser',browser],['⚙️','Settings',settings],['📘','Word',()=>word()],['📗','Excel',()=>excel()],['📝','Notepad',()=>notepad()],['📁','My Files',()=>files()],['🎨','Paint',()=>paint()],['🧮','Calculator',calc],['⌨️','Typing',typing],['🗑️','Recycle Bin',()=>files(true)],['📙','Slides',()=>slides()],['🎈','Balloon Game',game]];
 function closeStart(){$('#start').classList.add('hide')}
 let mouseMode=false,sel=null;
 APPS.forEach(a=>{const b=el('button',{type:'button',className:'ic'},el('span',{textContent:a[0]}),a[1]);b.onclick=()=>{if(!mouseMode)a[2]()};b.open_=a[2];$('#icons').append(b);$('#start').append(btn(a[0]+' '+a[1],a[2]))});
@@ -658,6 +736,13 @@ function shutDown(){closeStart();$('#ask')?.remove();
   btn('📝 Shut down का Quiz दो',()=>{$('#ask').remove();$('#pc').classList.add('hide');$('#cur').classList.add('hide');document.body.style.overflow='';quiz(M.findIndex(c=>c.id=='stop'))}),
   btn('रद्द करो',()=>$('#ask').remove())));$('#pc').append(box)}
 $('#nHome').onclick=()=>{tab('nHome');home()};$('#nQuiz').onclick=quizList;$('#nPc').onclick=openPc;
+/* 📲 App Download: फ़ोन की home screen पर app */
+if(location.protocol.startsWith('http')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){let ask=null;const g=$('#get');g.classList.remove('hide');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>{g.classList.add('hide');toast('✅ App download हो गई! Home screen पर देखो।')});
+ g.onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);$('#note')?.remove();const o=el('div',{id:'note'});
+  o.append(el('div',{},el('h2',{textContent:'📲 App कैसे डालें'}),el('p',{textContent:ios?'1. यह link Safari में खोलो\n2. नीचे Share (⬆️) button दबाओ\n3. "Add to Home Screen" चुनो':'1. यह link Chrome में खोलो (WhatsApp के अंदर नहीं)\n2. ऊपर दाईं तरफ़ ⋮ दबाओ\n3. "Add to Home screen" या "Install app" चुनो'}),btn('ठीक है ✔',()=>o.remove(),'p')));document.body.append(o)}}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 drawKb();tab('nHome');home();if(uid){scene(false);sync()}
 </script>
 </body>
