@@ -97,7 +97,7 @@ canvas{touch-action:none;border:1px solid var(--line);width:100%;max-width:520px
 #pc .win{border:1px solid #9aa4b2;border-radius:9px}#pc .tb{background:#f3f5f8;border-bottom:1px solid #dde2e8;font-weight:600;font-size:13px}
 #pc .tb button{border:0;background:none;padding:4px 12px}
 #task{background:#eef2f8ee;justify-content:safe center;border-top:1px solid #cfd6e0}#pc #task button{background:#fff}#pc #task button.p{background:var(--blue)}
-#clock{color:#111;text-align:right;line-height:1.2;font-size:11px}
+#pc #task{gap:4px}#pc #task button{padding:6px 8px}#clock{color:#111;text-align:right;line-height:1.2;font-size:11px}
 #mission{background:#fffbe8;border-bottom:1px solid #eadfa8}
 #start{width:min(330px,94%);left:50%;transform:translateX(-50%);background:#f6f8fbf7;border-radius:14px;padding:12px;max-height:96%;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #start.hide{display:none}#pc #start button{text-align:center;font-size:12px;margin:0;padding:10px 3px;background:#fff}#start b{grid-column:1/-1;font-size:13px}
@@ -128,6 +128,16 @@ body.dark #pc input,body.dark #pc textarea,body.dark #pc select{background:#fff;
 #note{position:fixed;inset:0;z-index:85;background:#000a;display:grid;place-items:center;padding:16px}#note>div{background:#fff;color:#1c1c1e;border:3px solid #222;border-radius:18px;padding:18px;width:min(360px,100%);max-height:80dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}#note .n{border-bottom:1px solid #cbd5e1;padding:8px 0}#note button{width:100%;margin-top:12px;padding:11px}
 #get{display:block;width:calc(100% - 32px);max-width:948px;margin:12px auto 0;padding:13px;font-size:18px;background:#087a18;color:#fff;border:3px solid #222;border-radius:16px;box-shadow:3px 3px 0 #222}
 #pc #ann{flex:none;width:100%;border:0;border-bottom:2px solid #b45309;border-radius:0;background:#ffd23f;color:#1c1c1e;font-weight:800;font-size:14px;text-align:left;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{padding:13px 4px}
+#pc .tb button:last-child:hover,#pc .tb button:last-child:active{background:#e81123;color:#fff}
+#pc .win{animation:pop .15s ease-out}@keyframes pop{from{transform:scale(.94);opacity:0}}
+.ic:active,.ic:focus-visible{background:#ffffff30;border-radius:6px}
+#start #find{grid-column:1/-1;padding:8px;border:1px solid #cfd6e0;border-radius:99px;background:#fff;color:#111;user-select:text}
+#fly{position:absolute;right:6px;bottom:6px;z-index:110;width:250px;max-width:94%;background:#f6f8fbfa;color:#1c1c1e;border-radius:12px;padding:12px;box-shadow:0 6px 24px #0008;display:flex;flex-direction:column;gap:8px}#fly label{display:flex;flex-direction:column;font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;gap:2px}.cal .today{background:#005ea2;color:#fff;border-radius:50%}
+.sc{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding:5px 0;flex:none;font-size:13px}.sc kbd{background:#eef2f7;border:1px solid #cbd5e1;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font-weight:700}
+.preview{border:1px solid #cbd5e1;background:#fff;padding:14px;min-height:120px;max-height:200px;overflow:auto;white-space:pre-wrap;margin:8px 0}
+#lock{position:absolute;inset:0;z-index:300;background:linear-gradient(160deg,#0a2f6b,#061a40);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}#lock b{font-size:52px;font-weight:300}
 </style>
 </head>
 <body>
@@ -363,14 +373,14 @@ function loginView(m){const f=(id,ph,max,mode='text')=>el('input',{type:'text',i
  const cn=pick('stCls',[['','Class चुनो'],['6','Class 6'],['7','Class 7'],['8','Class 8']]),sec=pick('stSec',[['','Section (अगर हो)'],...[...'ABCDE'].map(x=>[x,'Section '+x])]),cls=el('div',{className:'row',style:'margin-bottom:8px;flex-wrap:nowrap'},cn,sec);
  cn.onchange=sec.onchange=()=>{c.value=cn.value?cn.value+sec.value:''};
  const go=btn('Login',async()=>{const v=[n,c,r].map(i=>i.value.trim());if(!v[1]||!v[2]||(!v[0]&&list.classList.contains('hide')))return toast('सारे खाने भरो');go.disabled=true;go.textContent='रुको…';const ok=await login(...v,k.value.trim());if(ok){home();scene(false)}else{go.disabled=false;go.textContent='Login'}},'p');
- m.append(el('div',{className:'card'},el('h1',{textContent:'Student Login 👋'}),el('p',{className:'mut',textContent:'तुम्हारे chapters और practical की जानकारी teacher को दिखेगी।'}),el('p'),list,n,cls,r,k,go),btn('🔐 Admin / Teacher Login',teacherLogin,'opt'));
+ m.append(el('div',{className:'card'},el('h1',{textContent:'Student Login 👋'}),el('p',{className:'mut',textContent:'तुम्हारे chapters और practical की जानकारी teacher को दिखेगी।'}),el('p'),list,n,cls,r,k,go),el('div',{className:'two'},btn('👩‍🏫 Teacher Login',()=>staffLogin('teacher')),btn('👑 Admin Login',()=>staffLogin('admin'))));
  if(SHEET_URL)api({type:'roster'},2).then(j=>{if(!j||!j.ok||!j.list.length)return;list.append(el('option',{value:'',textContent:'अपनी Class और Roll number चुनो'}),...j.list.map(x=>el('option',{value:x[0]+'|'+x[1],textContent:'Class '+x[0]+' • Roll '+x[1]})));
   list.onchange=()=>{[c.value,r.value]=list.value?list.value.split('|'):['','']};list.classList.remove('hide');for(const i of [cls,r])i.classList.add('hide')})}
-function teacherLogin(){const m=main();
+function staffLogin(panel){const m=main(),label=panel==='admin'?'👑 Admin Panel':'👩‍🏫 Teacher Panel';
  if(!SHEET_URL){m.append(el('div',{className:'card'},el('h2',{textContent:'Admin Dashboard अभी जुड़ा नहीं है'}),el('p',{textContent:'सारे फ़ोन का data देखने के लिए पहले Google Sheet का link app में जोड़ना होगा।'}),el('p'),btn('← वापस',home,'p')));return}
  const u=el('input',{type:'text',placeholder:'Email या ID',autocapitalize:'off',style:'margin-bottom:8px'}),p=el('input',{type:'password',placeholder:'Password',style:'width:100%;padding:10px;margin-bottom:8px'});
- const go=btn('Login',async()=>{go.disabled=true;const j=await api({type:'teacher',user:u.value.trim(),pass:p.value},2);go.disabled=false;if(!j||!j.ok)return toast(j?.msg||'Server नहीं मिला');dashboard(j,{user:u.value.trim(),pass:p.value})},'p');
- m.append(el('div',{className:'card'},el('h2',{textContent:'🔐 Admin / Teacher Login'}),u,p,go,' ',btn('← वापस',home)))}
+ const go=btn('Login',async()=>{go.disabled=true;const j=await api({type:'teacher',panel,user:u.value.trim(),pass:p.value},2);go.disabled=false;if(!j||!j.ok)return toast(j?.msg||'Server नहीं मिला');if(j.role!==panel)return toast('ID या password गलत है');dashboard(j,{panel,user:u.value.trim(),pass:p.value})},'p');
+ m.append(el('div',{className:'card'},el('h2',{textContent:label+' Login'}),el('p',{className:'mut',textContent:panel==='admin'?'सिर्फ़ Admin के लिए: सारा control':'Teachers के लिए: students की progress और सूचना'}),u,p,go,' ',btn('← वापस',home)))}
 function dashboard(data,auth){const{rows,news,role,logins}=data,m=main();
  const cells=r=>{const s=Object.values(r.done||{});return[r.cls,r.roll,(r.online?'🟢 ':'')+r.name,(r.read||[]).length+'/'+M.length,s.length+'/'+M.length,s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length)+'%':'-',(r.prac||[]).length+'/'+PRAC.length,(r.qa?.r||0)+'/'+(r.qa?.n||0),r.first,r.last,r.count,r.seen]};
  const HEAD=['Class','Roll','नाम','पढ़े','Quiz पास','औसत','Practical','सही/हल सवाल','पहला login','आख़िरी login','Login कितनी बार','आख़िरी काम'];
@@ -390,7 +400,7 @@ function dashboard(data,auth){const{rows,news,role,logins}=data,m=main();
  const full=()=>[[...HEAD,...M.map(c=>c.t+' %'),'पूरे practical'],...shown().map(r=>[...cells(r),...M.map(c=>r.done?.[c.id]||''),PRAC.filter(p=>(r.prac||[]).includes(p[0])).map(p=>p[1]).join('; ')])];
  const down=btn('⬇️ Excel file (पूरी detail)',()=>{const csv=full().map(r=>r.map(v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=el('a',{href:URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})),download:'Tushio-Studio-students.csv'});document.body.append(a);a.click();a.remove()},'p');
- m.append(el('div',{className:'row'},el('h2',{textContent:(role==='admin'?'👑 Admin':'👩‍🏫 Teacher')+' • '+rows.length+' Students',style:'margin-right:auto'}),btn('Logout',home)),q,el('p'),el('div',{className:'row'},down,copy,refresh,wipe),el('p'),box,el('p',{className:'mut',textContent:'पूरी जानकारी के लिए student की row दबाओ।'}),info,el('div',{className:'card'},el('h2',{textContent:'🕘 हाल के login',style:'margin-top:0'}),...(logins||[]).map(x=>el('div',{textContent:x}))),board);draw()}
+ m.append(el('div',{className:'row'},el('h2',{textContent:(role==='admin'?'👑 Admin Panel':'👩‍🏫 Teacher Panel')+' • '+rows.length+' Students',style:'margin-right:auto'}),btn('Logout',home)),q,el('p'),el('div',{className:'row'},down,copy,refresh,wipe),el('p'),box,el('p',{className:'mut',textContent:'पूरी जानकारी के लिए student की row दबाओ।'}),info,role==='admin'?el('div',{className:'card'},el('h2',{textContent:'🕘 हाल के login',style:'margin-top:0'}),...(logins||[]).map(x=>el('div',{textContent:x}))):'',board);draw()}
 function tab(id){['nHome','nQuiz'].forEach(x=>$('#'+x).className=x==id?'on':'');scrollTo(0,0)}
 function lesson(n){const c=M[n];if(!uid)return home();const m=main();
  const ul=el('ul',{style:'padding-left:20px;font-size:17px'},...c.points.map(t=>el('li',{textContent:t,style:'margin:8px 0'})));
@@ -474,12 +484,43 @@ function typing(){win('type','⌨️ Typing',b=>{let right=0,ch;const k=el('div'
 
 const frontId=()=>Object.keys(wins).filter(i=>!wins[i].el.classList.contains('hide')).sort((a,b)=>wins[b].el.style.zIndex-wins[a].el.style.zIndex)[0];
 const INFO={Esc:'Esc: menu या काम रद्द करना',Tab:'Tab: थोड़ी लंबी जगह या अगले खाने पर जाना',Caps:'Caps Lock: सब बड़े अक्षर',Shift:'Shift: बड़ा अक्षर',Ctrl:'Ctrl: shortcut के लिए। जैसे Ctrl फिर C = copy',Win:'Windows key: Start menu',Alt:'Alt: Alt फिर F4 = window बंद',Del:'Delete: आगे का अक्षर मिटाना',Enter:'Enter: नई लाइन या OK',Backspace:'Backspace: पीछे का अक्षर मिटाना',F1:'F1: मदद',F2:'F2: नाम बदलने के लिए',F5:'F5: refresh',F11:'F11: पूरी screen'};
+/* ⌨️ Shortcut keys: phone के keyboard और असली keyboard, दोनों पर */
+const SHORTCUTS=[['Ctrl + C / X / V','Copy / Cut / Paste'],['Ctrl + A','सब चुनो'],['Ctrl + Z / Y','Undo / Redo'],['Ctrl + B / I / U','Bold / Italic / Underline (Word)'],['Ctrl + S','Save'],['Ctrl + N','नई file'],['Ctrl + O','File खोलो'],['Ctrl + P','Print'],['Ctrl + F','शब्द ढूँढो'],['Ctrl + Esc या ⊞','Start menu'],['⊞ फिर D','Desktop दिखाओ'],['⊞ फिर E','This PC'],['⊞ फिर L','Screen lock'],['Alt + Tab','अगली window'],['Alt + F4','Window बंद करो'],['Ctrl + Shift + Esc','Task Manager'],['F1 (Fn दबाकर)','यह मदद'],['F5','Slide Show / Refresh'],['Esc','बंद या रद्द करो']];
+const help=()=>win('help','❓ Shortcut Keys',b=>{b.append(el('div',{className:'mut',textContent:'⌨️ खोलो → Ctrl, Alt या ⊞ दबाओ → फिर अक्षर दबाओ'}),...SHORTCUTS.map(([k,v])=>el('div',{className:'sc'},el('kbd',{textContent:k}),el('span',{textContent:v}))))});
+const winBtn=(w,...names)=>w&&[...w.el.querySelectorAll('.wb button')].find(x=>names.some(n=>x.title===n||x.textContent.includes(n)));
+function box(id,...kids){$('#'+id)?.remove();const o=el('div',{id:'ask'},el('div',{},...kids,btn('बंद करो',()=>o.remove())));$('#pc').append(o);return o}
+let hidden_=[];
+function showDesktop(){const open=Object.values(wins).filter(w=>!w.el.classList.contains('hide'));if(open.length){hidden_=open;open.forEach(w=>w.el.classList.add('hide'))}else hidden_.forEach(w=>w.el.classList.remove('hide'));kbShow(!$('#kb').classList.contains('hide'))}
+function lockPc(){$('#lock')?.remove();const o=el('div',{id:'lock'},el('b',{textContent:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}),el('span',{textContent:'👤 '+S.name}),btn('🔓 Unlock',()=>o.remove()));$('#pc').append(o)}
+function taskman(){closeWin('task_');win('task_','📊 Task Manager',b=>{const ids=Object.keys(wins).filter(i=>i!=='task_');b.append(el('b',{textContent:'चल रहे programs: '+ids.length}),...ids.map(i=>el('div',{className:'sc'},el('span',{textContent:wins[i].tab.textContent}),btn('End task',()=>{closeWin(i);taskman()}))))})}
+function sc(c){const id=frontId(),f=wins[id];
+ const click=(msg,...n)=>{const x=winBtn(f,...n);if(x)x.click();else toast(msg)};
+ if(c==='ctrl+s')click('यहाँ Save करने को कुछ नहीं है','Save');
+ else if(c==='ctrl+n'){const x=winBtn(f,'New','➕');x?x.click():notepad()}
+ else if(c==='ctrl+o')files();
+ else if(c==='ctrl+p'){if(!f)return toast('पहले कोई file खोलो'),true;const t=f.el.querySelector('.page,textarea');box('ask',el('h2',{textContent:'🖨️ Print'}),el('div',{className:'preview',textContent:t?(t.value??t.innerText)||'(खाली पन्ना)':f.tab.textContent}),btn('Print करो',()=>{$('#ask').remove();toast('🖨️ Printer पर भेज दिया (practice)')},'p'))}
+ else if(c==='ctrl+f'){const t=f?.el.querySelector('.page,textarea');if(!t)return toast('Word या Notepad खोलकर Ctrl+F दबाओ'),true;const out=el('p'),q=field(el('input',{type:'text',placeholder:'कौन सा शब्द?'}));const run=()=>{const s=q.value.toLowerCase();out.textContent=s?'मिले: '+((t.value??t.innerText).toLowerCase().split(s).length-1):''};q.oninput=run;box('ask',el('h2',{textContent:'🔎 Find'}),q,out,btn('ढूँढो',run,'p'))}
+ else if((c==='ctrl+z'||c==='ctrl+y')&&winBtn(f,c==='ctrl+z'?'Undo':'Redo'))winBtn(f,c==='ctrl+z'?'Undo':'Redo').click();
+ else if(c==='ctrl+esc'||c==='win')$('#start').classList.toggle('hide');
+ else if(c==='ctrl+shift+esc')taskman();
+ else if(c==='alt+f4')id?closeWin(id):shutDown();
+ else if(c==='alt+tab'){const ids=Object.keys(wins);if(!ids.length)return toast('पहले दो programs खोलो'),true;const next=ids[(ids.indexOf(id)+1)%ids.length];wins[next].el.classList.remove('hide');focusWin(next);toast(wins[next].tab.textContent)}
+ else if(c==='win+d'){closeStart();showDesktop()}
+ else if(c==='win+e'){closeStart();thisPc()}
+ else if(c==='win+l'){closeStart();lockPc()}
+ else if(c==='f1')help();
+ else if(c==='f5'){const x=winBtn(f,'Show');x?x.click():toast('🔄 Refresh हो गया')}
+ else if(c==='f11')fullScreen();
+ else return false;
+ return true}
 let ctrl=false,alt=false,clip='';
 function type(k){
- if(k=='Win'){$('#start').classList.toggle('hide');return toast(INFO.Win)}
- if(k=='Esc'){closeStart();return toast(INFO.Esc)}
- if(alt){alt=false;drawKb();if(k=='F4'){const i=frontId();if(i)closeWin(i)}return}
- if(/^F\d+$/.test(k))return toast(INFO[k]||k+': हर program में इसका काम अलग होता है');
+ if(k=='Win'){sc('win');return toast(INFO.Win)}
+ if(!$('#start').classList.contains('hide')&&['d','e','l'].includes(k.toLowerCase())&&!ctrl&&!alt){sc('win+'+k.toLowerCase());return}
+ if(k=='Esc'){if(ctrl){const s=shift;ctrl=shift=false;drawKb();return sc(s?'ctrl+shift+esc':'ctrl+esc')}closeStart();$('#ask')?.remove();$('#show')?.remove();return toast(INFO.Esc)}
+ if(alt){alt=false;drawKb();if(!sc('alt+'+k.toLowerCase()))toast('यह shortcut यहाँ नहीं चलता');return}
+ if(/^F\d+$/.test(k)){if(!sc(k.toLowerCase()))toast(INFO[k]||k+': हर program में इसका काम अलग होता है');return}
+ if(ctrl&&sc('ctrl+'+k.toLowerCase())){ctrl=false;drawKb();return}
  const id=frontId(),front=wins[id];
  if(typer&&id=='type'){if(k.length==1)typer(k);return}
  if(!target||!target.isConnected||!front?.el.contains(target))return toast(INFO[k]||'पहले लिखने वाली जगह पर tap करो');
@@ -523,7 +564,13 @@ function drawKb(){const kb=$('#kb');kb.textContent='';const up=shift!=caps;
  k(b,'Fn',()=>{fn=!fn;drawKb()},fn?'on':'');
  k(b,'✕',()=>kbShow(false));
  kb.querySelectorAll('button').forEach(x=>x.onpointerdown=e=>e.preventDefault())}
-addEventListener('keydown',e=>{if($('#pc').classList.contains('hide')||!$('#boot').classList.contains('hide')||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(typer&&e.key.length==1)type(e.key)});
+addEventListener('keydown',e=>{if($('#pc').classList.contains('hide')||!$('#boot').classList.contains('hide'))return;
+ const field_=/INPUT|TEXTAREA/.test(e.target.tagName)||e.target.isContentEditable,k=e.key.toLowerCase();
+ let c='';if(e.ctrlKey||e.metaKey){if(k==='escape')c=e.shiftKey?'ctrl+shift+esc':'ctrl+esc';else if('snopf'.includes(k)&&k.length===1)c='ctrl+'+k}
+ else if(e.altKey&&(k==='f4'||k==='tab'))c='alt+'+k;else if(['f1','f5'].includes(k))c=k;
+ else if(k==='escape'){closeStart();$('#ask')?.remove();$('#show')?.remove();return}
+ if(c){e.preventDefault();sc(c);return}
+ if(!field_&&typer&&e.key.length==1&&!e.ctrlKey&&!e.metaKey)type(e.key)});
 
 /* files shared by apps */
 const tool=(label,fn,title='')=>{const b=btn(label,fn);b.title=title;b.onpointerdown=e=>e.preventDefault();return b};
@@ -701,14 +748,25 @@ function fullScreen(){if(document.fullscreenElement)return document.exitFullscre
  const no=()=>toast('Full screen यहाँ नहीं हो पाया। फ़ोन को आड़ा (landscape) घुमा लो।');
  if(!document.documentElement.requestFullscreen)return no();
  document.documentElement.requestFullscreen().then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(no)}
-const APPS=[['💻','This PC',()=>thisPc()],['🌐','Browser',browser],['⚙️','Settings',settings],['📘','Word',()=>word()],['📗','Excel',()=>excel()],['📝','Notepad',()=>notepad()],['📁','My Files',()=>files()],['🎨','Paint',()=>paint()],['🧮','Calculator',calc],['⌨️','Typing',typing],['🗑️','Recycle Bin',()=>files(true)],['📙','Slides',()=>slides()],['🎈','Balloon Game',game]];
+const APPS=[['💻','This PC',()=>thisPc()],['🌐','Browser',browser],['⚙️','Settings',settings],['📘','Word',()=>word()],['📗','Excel',()=>excel()],['📝','Notepad',()=>notepad()],['📁','My Files',()=>files()],['🎨','Paint',()=>paint()],['🧮','Calculator',calc],['⌨️','Typing',typing],['🗑️','Recycle Bin',()=>files(true)],['📙','Slides',()=>slides()],['🎈','Balloon Game',game],['❓','Shortcuts',help],['📊','Task Manager',taskman]];
 function closeStart(){$('#start').classList.add('hide')}
 let mouseMode=false,sel=null;
 APPS.forEach(a=>{const b=el('button',{type:'button',className:'ic'},el('span',{textContent:a[0]}),a[1]);b.onclick=()=>{if(!mouseMode)a[2]()};b.open_=a[2];$('#icons').append(b);$('#start').append(btn(a[0]+' '+a[1],a[2]))});
 $('#start').append(btn('📚 पाठ और Quiz',()=>{closeStart();$('#pc').classList.add('hide');$('#cur').classList.add('hide');document.body.style.overflow='';home()}),btn('📝 Quiz',()=>{closeStart();$('#pc').classList.add('hide');$('#cur').classList.add('hide');document.body.style.overflow='';quizList()}),btn('⏻ Shut down',shutDown));
 $('#start').prepend(el('b',{id:'who'}));
-$('#task').append(btn('⊞ Start',()=>{$('#start').classList.toggle('hide');did('startmenu')},'p'),btn('🖱️ Touchpad',()=>{const on=$('#pad').classList.toggle('hide')===false;mouseMode=on;$('#cur').classList.toggle('hide',!on);if(on){$('#kb').classList.add('hide');moveTo(innerWidth/2,innerHeight/3);toast('Icon पर cursor ले जाकर दो बार tap करो')}}),btn('⌨️',()=>{mouseMode=false;kbShow($('#kb').classList.contains('hide'))}),btn('⛶',fullScreen),el('span',{id:'clock'}));
-const tick=()=>{const d=new Date();$('#clock').innerText='📶 🔋 '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+'\n'+d.toLocaleDateString('en-IN')};tick();setInterval(tick,10000);
+$('#task').append(btn('⊞ Start',()=>{$('#start').classList.toggle('hide');did('startmenu')},'p'),btn('🖱️',()=>{const on=$('#pad').classList.toggle('hide')===false;mouseMode=on;$('#cur').classList.toggle('hide',!on);if(on){$('#kb').classList.add('hide');moveTo(innerWidth/2,innerHeight/3);toast('Icon पर cursor ले जाकर दो बार tap करो')}}),btn('⌨️',()=>{mouseMode=false;kbShow($('#kb').classList.contains('hide'))}),btn('⛶',fullScreen),el('span',{id:'clock'}));
+const find=el('input',{id:'find',type:'text',placeholder:'🔎 App खोजो',autocomplete:'off',oninput:e=>{const q=e.target.value.toLowerCase();$('#start').querySelectorAll('button').forEach(x=>x.classList.toggle('hide',!x.textContent.toLowerCase().includes(q)))}});
+$('#who').after(find);
+function flyout(id,...kids){const old=$('#fly');const same=old?.dataset.k===id;old?.remove();if(same)return;const f=el('div',{id:'fly'},...kids);f.dataset.k=id;$('#desk').append(f)}
+function quick(){const range=(t,v,min,fn)=>el('label',{},t,el('input',{type:'range',min,max:100,value:v,oninput:e=>fn(+e.target.value)}));
+ flyout('q',el('b',{textContent:'Quick Settings'}),el('div',{textContent:'📶 Wi-Fi: '+(navigator.onLine?'Connected':'Off')}),range('🔆 Brightness',bright,40,v=>{bright=v;$('#pc').style.filter='brightness('+v+'%)'}),range('🔊 Volume',vol,0,v=>vol=v))}
+let bright=100,vol=60;
+function calendar(){const d=new Date(),first=new Date(d.getFullYear(),d.getMonth(),1).getDay(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ flyout('c',el('b',{textContent:d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}),el('div',{className:'cal'},...[...'SMTWTFS'].map(x=>el('b',{textContent:x})),...Array(first).fill().map(()=>el('span')),...Array.from({length:days},(_,i)=>el('span',{textContent:i+1,className:i+1===d.getDate()?'today':''}))))}
+$('#desk').addEventListener('pointerdown',e=>{if(!e.target.closest('#fly'))$('#fly')?.remove()});
+$('#task').insertBefore(btn('📶 🔊',quick),$('#clock'));$('#task').append(btn('▏',()=>showDesktop()));
+$('#clock').onclick=calendar;
+const tick=()=>{const d=new Date();$('#clock').innerText=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+'\n'+d.toLocaleDateString('en-IN')};tick();setInterval(tick,10000);
 
 /* touchpad */
 let cx=100,cy=100,last=null,moved=0,lastTap=0,lastEl=null;
